@@ -1,0 +1,87 @@
+17-03-2026 15:50:29 : ( ( 75000.00 / 26 ) * value
+17-03-2026 15:50:29 : Units calculation failed : 16660 150 Leave Encashment
+17-03-2026 15:50:29 : ( ( 69375.00 / 26 ) * value
+17-03-2026 15:50:29 : Units calculation failed : 17377 150 Leave Encashment
+17-03-2026 15:50:29 : ( ( ( 69375.00 + 1600.00 + 27750.00 + 2000.00 + 1250.00 + 27838.00 + 3800.00 ) / currentmonthtotaldays ) * value
+17-03-2026 15:50:29 : Units calculation failed : 17377 169 Notice Pay Payable
+17-03-2026 15:50:29 : ( ( 104167.00 / 26 ) * value
+17-03-2026 15:50:29 : Units calculation failed : 17625 150 Leave Encashment
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:29 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:39 : ( ( 75000.00 / 26 ) * value
+17-03-2026 15:50:40 : Units calculation failed : 16660 150 Leave Encashment
+17-03-2026 15:50:40 : ( ( 69375.00 / 26 ) * value
+17-03-2026 15:50:40 : Units calculation failed : 17377 150 Leave Encashment
+17-03-2026 15:50:40 : ( ( ( 69375.00 + 1600.00 + 27750.00 + 2000.00 + 1250.00 + 27838.00 + 3800.00 ) / currentmonthtotaldays ) * value
+17-03-2026 15:50:40 : Units calculation failed : 17377 169 Notice Pay Payable
+17-03-2026 15:50:40 : ( ( 104167.00 / 26 ) * value
+17-03-2026 15:50:40 : Units calculation failed : 17625 150 Leave Encashment
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:50:40 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : ( ( 75000.00 / 26 ) * value
+17-03-2026 15:51:22 : Units calculation failed : 16660 150 Leave Encashment
+17-03-2026 15:51:22 : ( ( 69375.00 / 26 ) * value
+17-03-2026 15:51:22 : Units calculation failed : 17377 150 Leave Encashment
+17-03-2026 15:51:22 : ( ( ( 69375.00 + 1600.00 + 27750.00 + 2000.00 + 1250.00 + 27838.00 + 3800.00 ) / currentmonthtotaldays ) ) * value
+17-03-2026 15:51:22 : ( ( 104167.00 / 26 ) * value
+17-03-2026 15:51:22 : Units calculation failed : 17625 150 Leave Encashment
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:51:22 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : ( 75000.00 / 26 ) * value
+17-03-2026 15:52:16 : ( 69375.00 / 26 ) * value
+17-03-2026 15:52:16 : ( ( ( 69375.00 + 1600.00 + 27750.00 + 2000.00 + 1250.00 + 27838.00 + 3800.00 ) / currentmonthtotaldays  ) * value
+17-03-2026 15:52:16 : Units calculation failed : 17377 169 Notice Pay Payable
+17-03-2026 15:52:16 : ( 104167.00 / 26 ) * value
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:52:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : ( 75000.00 / 26 ) * value
+17-03-2026 15:53:16 : ( 69375.00 / 26 ) * value
+17-03-2026 15:53:16 : ( ( 69375.00 + 1600.00 + 27750.00 + 2000.00 + 1250.00 + 27838.00 + 3800.00 ) / currentmonthtotaldays  ) * value
+17-03-2026 15:53:16 : ( 104167.00 / 26 ) * value
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time
+17-03-2026 15:53:16 : Column renamed: OVERTIME → 151 Over Time

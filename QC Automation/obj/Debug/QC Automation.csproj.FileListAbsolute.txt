@@ -1,0 +1,24 @@
+D:\QC Automation\QC Automation\bin\Debug\QC Automation.exe.config
+D:\QC Automation\QC Automation\bin\Debug\QC Automation.exe
+D:\QC Automation\QC Automation\bin\Debug\QC Automation.pdb
+D:\QC Automation\QC Automation\bin\Debug\EPPlus.dll
+D:\QC Automation\QC Automation\bin\Debug\EPPlus.Interfaces.dll
+D:\QC Automation\QC Automation\bin\Debug\EPPlus.System.Drawing.dll
+D:\QC Automation\QC Automation\bin\Debug\Microsoft.IO.RecyclableMemoryStream.dll
+D:\QC Automation\QC Automation\bin\Debug\System.Buffers.dll
+D:\QC Automation\QC Automation\bin\Debug\System.ComponentModel.Annotations.dll
+D:\QC Automation\QC Automation\bin\Debug\System.Memory.dll
+D:\QC Automation\QC Automation\bin\Debug\System.Numerics.Vectors.dll
+D:\QC Automation\QC Automation\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+D:\QC Automation\QC Automation\bin\Debug\EPPlus.xml
+D:\QC Automation\QC Automation\bin\Debug\Microsoft.IO.RecyclableMemoryStream.xml
+D:\QC Automation\QC Automation\bin\Debug\System.Buffers.xml
+D:\QC Automation\QC Automation\bin\Debug\System.Memory.xml
+D:\QC Automation\QC Automation\bin\Debug\System.Numerics.Vectors.xml
+D:\QC Automation\QC Automation\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+D:\QC Automation\QC Automation\obj\Debug\QC Automation.csproj.AssemblyReference.cache
+D:\QC Automation\QC Automation\obj\Debug\QC Automation.csproj.CoreCompileInputs.cache
+D:\QC Automation\QC Automation\obj\Debug\QC Autom.8E4188F0.Up2Date
+D:\QC Automation\QC Automation\obj\Debug\QC Automation.exe
+D:\QC Automation\QC Automation\obj\Debug\QC Automation.pdb
+D:\QC Automation\QC Automation\bin\Debug\NCalc.dll

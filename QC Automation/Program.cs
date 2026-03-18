@@ -1,0 +1,255 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using OfficeOpenXml;
+
+namespace QC_Automation
+{
+    public class Program
+    {
+        public static string basePath = AppDomain.CurrentDomain.BaseDirectory;
+        public static Dictionary<string, Dictionary<string, string>> PreviousEmployeeMaster = new Dictionary<string, Dictionary<string, string>>();
+        public static string inputFolder = Path.Combine(basePath, "Input");
+        public static string outputRoot = Path.Combine(basePath, "Output");
+
+        public static string payrollInputFile;
+        public static string previousMasterFile;
+        public static string currentMasterFile;
+        public static string gtnFile;
+
+        public static string runFolder;
+        public static string clientName;
+        public static void FetchPreviousEmployeeMaster()
+        {
+            //string[] referencefile = Directory.GetFiles((inputFolder), "*previous*.xlsx");
+            string empmaster = Directory.GetFiles(inputFolder, "*previous*.xlsx").First();
+            using (var package = new ExcelPackage(new FileInfo(empmaster)))
+            {
+                var worksheet = package.Workbook.Worksheets[0];
+                int endRow = worksheet.Dimension.End.Row;
+                int endCol = worksheet.Dimension.End.Column;
+
+                for (int row = 2; row <= endRow; row++) // skip header row
+                {
+                    string outerKey = worksheet.Cells[row, 1].Text;
+                    if (string.IsNullOrWhiteSpace(outerKey))
+                        continue;
+                    var innerDict = new Dictionary<string, string>();
+                    for (int col = 2; col <= endCol; col++) // from column 2 onward
+                    {
+                        string header = worksheet.Cells[1, col].Text;
+                        string value = worksheet.Cells[row, col].Text;
+                        innerDict[header] = value;
+                    }
+                     PreviousEmployeeMaster[outerKey] = innerDict;
+                }
+            }
+        }
+        public static void Main(string[] args)
+        {
+            try
+            {
+                Console.WriteLine("Drop files in INPUT folder and press ENTER");
+                Console.ReadLine();
+
+                LocateFiles();
+
+                PrepareClientFolder(payrollInputFile);
+
+                //-----------------------------------
+                // GENERATE MASTER
+                //-----------------------------------
+                FetchPreviousEmployeeMaster();
+                Master.GenerateNewMaster();
+
+                //-----------------------------------
+                // LOAD DATA
+                //-----------------------------------
+
+                Master.LoadMasterData();
+                Master.LoadGTNData();
+
+                //-----------------------------------
+                // COMPARE
+                //-----------------------------------
+
+                Master.CompareMasterWithInputColumns("BirthDate", "Joiner and Changes", "Date of Birth");
+                Master.CompareMasterWithInputColumns("MaritalStatus", "Joiner and Changes", "Marital Status");
+                Master.CompareMasterWithInputColumns("Pension Scheme", "Joiner and Changes", "Employee Pension Scheme");
+                Master.CompareMasterWithInputColumns("PANo", "Joiner and Changes", "Permanent Account Number (PAN)");
+                Master.CompareMasterWithInputColumns("UAN", "Joiner and Changes", "Universal Account Number (UAN)");
+                Master.CompareMasterWithInputColumns("Designation", "Joiner and Changes", "Job Title");
+                Master.CompareMasterWithInputColumns("Nationality", "Joiner and Changes", "Nationality");
+                Master.CompareMasterWithInputColumns("Gender", "Joiner and Changes ", "Gender");
+                Master.CompareMasterWithInputColumns("JoinedOn", "Joiner and Changes", "Payroll Start Date");
+                Master.CompareMasterWithInputColumns("Email", "Joiner and Changes", "Email Address");
+                Master.CompareMasterWithInputColumns("PRAN", "Joiner and Changes", "PRAN Number");
+                using (var p = new ExcelPackage(new FileInfo(payrollInputFile)))
+                {
+                    bool sheetExists = p.Workbook.Worksheets["Beneficiaries Data"] != null;
+                    if (sheetExists)
+                    {
+                        Master.CompareMasterWithInputColumns("BankName", "Beneficiaries Data", "Bank Name");
+                        Master.CompareMasterWithInputColumns("NameAsPerBank", "Beneficiaries Data", "Beneficiary Name");
+                        Master.CompareMasterWithInputColumns("IFSC", "Beneficiaries Data", "Sort Code");
+                        Master.CompareMasterWithInputColumns("AccountNo", "Beneficiaries Data", "Account Number");
+                    }
+                    sheetExists = p.Workbook.Worksheets["Leavers Data"] != null;
+                    if (sheetExists)
+                    {
+                        Master.CompareMasterWithInputColumns("ResignedDate", "Leavers Data", "Payroll End Date");
+                    }
+                }
+                Variable.CompareVariableWithGTN(payrollInputFile);
+                //------------------------------------
+                // OUTPUT
+                //------------------------------------
+
+                SaveOutput();
+
+                Console.WriteLine("Automation Completed");
+                Console.WriteLine("Output Folder : " + runFolder);
+
+                Console.ReadLine();
+            }
+            catch (Exception ex)
+            {
+                Master.Log("Main Error : " + ex.Message);
+            }
+        }
+
+        //-----------------------------------
+        // LOCATE FILES
+        //-----------------------------------
+
+        public static void LocateFiles()
+        {
+            payrollInputFile = Directory.GetFiles(inputFolder, "*Payroll_Data*.xlsx").First();
+            previousMasterFile = Directory.GetFiles(inputFolder, "*previous*.xlsx").First();
+            currentMasterFile = Directory.GetFiles(inputFolder, "*current*.xlsx").First();
+            gtnFile = Directory.GetFiles(inputFolder, "*gtn*.xlsx").First();
+
+            Console.WriteLine("Using Payroll Data : " + Path.GetFileName(payrollInputFile));
+            Console.WriteLine("Using Previous Master : " + Path.GetFileName(previousMasterFile));
+            Console.WriteLine("Using Current Master : " + Path.GetFileName(currentMasterFile));
+            Console.WriteLine("Using GTN : " + Path.GetFileName(gtnFile));
+        }
+
+        //-----------------------------------
+        // PREPARE CLIENT FOLDER
+        //-----------------------------------
+
+        public static void PrepareClientFolder(string inputFile)
+        {
+            string filename = Path.GetFileName(inputFile).ToLower();
+            string formattedDate = DateTime.Now.ToString("yyyyMMdd");
+
+            string[] directories = Directory.GetDirectories(outputRoot);
+
+            foreach (string dir in directories)
+            {
+                string folderName = Path.GetFileName(dir);
+                string folderLower = folderName.ToLower();
+
+                // Case 1: Folder name without spaces
+                if (!folderLower.Contains(" "))
+                {
+                    if (filename.Contains(folderLower))
+                    {
+                        clientName = folderName;
+
+                        Master.OutputClientFolder = Path.Combine(outputRoot, clientName);
+
+                        runFolder = Path.Combine(
+                            outputRoot,
+                            clientName,
+                            formattedDate + " " + clientName);
+
+                        Directory.CreateDirectory(runFolder);
+
+                        Console.WriteLine("Client Detected : " + clientName);
+                        Console.WriteLine("Output Folder Created : " + runFolder);
+
+                        break;
+                    }
+                }
+                // Case 2: Folder name WITH spaces
+                else
+                {
+                    string[] parts = folderLower.Split(' ');
+                    int matchCount = 0;
+
+                    foreach (string part in parts)
+                    {
+                        if (filename.Contains(part))
+                        {
+                            matchCount++;
+                        }
+                    }
+
+                    if (matchCount == parts.Length)
+                    {
+                        clientName = folderName;
+
+                        Master.OutputClientFolder = Path.Combine(outputRoot, clientName);
+
+                        runFolder = Path.Combine(
+                            outputRoot,
+                            clientName,
+                            formattedDate + " " + clientName);
+
+                        Directory.CreateDirectory(runFolder);
+
+                        Console.WriteLine("Client Detected : " + clientName);
+                        Console.WriteLine("Output Folder Created : " + runFolder);
+
+                        break;
+                    }
+                }
+            }
+        }
+
+        //-----------------------------------
+        // SAVE OUTPUT
+        //-----------------------------------
+
+        public static void SaveOutput()
+        {
+            string outputFile = Path.Combine(runFolder, clientName+" QA_Output.xlsx");
+
+            using (var package = new OfficeOpenXml.ExcelPackage())
+            {
+                var ws = package.Workbook.Worksheets.Add("QA Differences");
+
+                ws.Cells[1, 1].Value = "Employee Number";
+                ws.Cells[1, 2].Value = "Element";
+                ws.Cells[1, 3].Value = "Master/GTN Value";
+                ws.Cells[1, 4].Value = "Input Value";
+                ws.Cells[1, 5].Value = "Difference";
+                ws.Cells[1, 6].Value = "Comment";
+
+                int row = 2;
+
+                foreach (var item in Master.Differences)
+                {
+                    var parts = item.Split('|');
+
+                    ws.Cells[row, 1].Value = parts[0];
+                    ws.Cells[row, 2].Value = parts[1];
+                    ws.Cells[row, 3].Value = parts[2].Replace("Master:", "");
+                    ws.Cells[row, 4].Value = parts[3].Replace("Input:", "");
+                    ws.Cells[row, 5].Value = "False";
+                    ws.Cells[row, 6].Value = "Value mismatch";
+
+                    row++;
+                }
+
+                ws.Cells.AutoFitColumns();
+
+                package.SaveAs(new FileInfo(outputFile));
+            }
+        }
+    }
+}
