@@ -29,7 +29,7 @@ namespace QC_Automation
                     //---------------------------------------
                     // BUILD VARIABLE DATA
                     //---------------------------------------
-
+                    
                     for (int row = 2; row <= lastRow; row++)
                     {
                         string hrid = sheet.Cells[row, hridCol].Text.Trim().Replace(".0", "");
@@ -96,7 +96,10 @@ namespace QC_Automation
                                         continue;
 
                                     string formula = unitFormulas[key];
-
+                                    formula = formula.Replace("+", " +  ");
+                                    formula = formula.Replace("-", " - ");
+                                    formula = formula.Replace("*", " * ");
+                                    formula = formula.Replace("/", " / ");
                                     try
                                     {
                                         formula = formula.Replace("amt(", "amount(");
@@ -111,7 +114,10 @@ namespace QC_Automation
 
                                         ex.Parameters["value"] =
                                             variableData[emp][element];
-
+                                        ex.Parameters["units"] =
+                                            variableData[emp][element];
+                                        ex.Parameters["unit"] =
+                                            variableData[emp][element];
                                         ex.Parameters["previousmonthtotaldays"] =
                                             Master.GetPreviousMonthTotalDays();
                                         ex.Parameters["currentmonthtotaldays"] =
@@ -148,6 +154,7 @@ namespace QC_Automation
 
                     if (configFile != null)
                     {
+                        Program.configFile = configFile;
                         using (var configPackage = new ExcelPackage(new FileInfo(configFile)))
                         {
                             var mapSheet = configPackage.Workbook.Worksheets["Column Conversion"];
@@ -205,7 +212,7 @@ namespace QC_Automation
                     //---------------------------------------
                     // COMPARE WITH GTN
                     //---------------------------------------
-
+                    HashSet<string> TotalVariableElements = new HashSet<string>();
                     foreach (var emp in variableData)
                     {
                         string empId = emp.Key;
@@ -222,10 +229,11 @@ namespace QC_Automation
 
                             continue;
                         }
-
+                        
                         foreach (var element in emp.Value)
                         {
                             string payElement = element.Key;
+                            TotalVariableElements.Add(payElement);
                             double inputValue = element.Value;
 
                             string matchedColumn = null;
@@ -276,8 +284,67 @@ namespace QC_Automation
                                 Master.Differences.Add(diff);
                             }
                         }
+                        
                     }
+                    //---------------------------------------
+                    // GTN → INPUT CROSS VERIFICATION (FILTERED BY ELEMENTS)
+                    //---------------------------------------
 
+                    foreach (var gtnEmp in Master.CurrentGTNData)
+                    {
+                        string empId = gtnEmp.Key;
+
+                        bool empExistsInInput = variableData.ContainsKey(empId);
+
+                        foreach (var gtnElement in gtnEmp.Value)
+                        {
+                            string gtnColumn = gtnElement.Key;
+
+                            // ✅ Only check elements present in TotalVariableElements
+                            bool isRelevant = TotalVariableElements.Any(e =>
+                                Master.ShrinkString(e) == Master.ShrinkString(gtnColumn)
+                            );
+
+                            if (!isRelevant)
+                                continue;
+
+                            double gtnValue = 0;
+                            double.TryParse(gtnElement.Value, out gtnValue);
+
+                            // Ignore near-zero values
+                            if (Math.Abs(gtnValue) <= 0.75)
+                                continue;
+
+                            //---------------------------------------
+                            // CASE 1: Employee NOT in input
+                            //---------------------------------------
+
+                            if (!empExistsInInput)
+                            {
+                                Master.Differences.Add(
+                                    $"{empId}|{gtnColumn}|{gtnValue}|Input:Employee Missing in variable"
+                                );
+                                continue;
+                            }
+
+                            //---------------------------------------
+                            // CASE 2: Employee exists → check element
+                            //---------------------------------------
+
+                            var inputElements = variableData[empId];
+
+                            bool elementExists = inputElements.Keys.Any(e =>
+                                Master.ShrinkString(e) == Master.ShrinkString(gtnColumn)
+                            );
+
+                            if (!elementExists)
+                            {
+                                Master.Differences.Add(
+                                    $"{empId}|{gtnColumn}|{gtnValue}|Input:Value missing in variable"
+                                );
+                            }
+                        }
+                    }
                     Console.WriteLine("Variable vs GTN comparison completed.");
                 }
             }

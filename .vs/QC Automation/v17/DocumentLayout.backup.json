@@ -3,20 +3,20 @@
   "WorkspaceRootPath": "D:\\QC Automation\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|d:\\qc automation\\qc automation\\newctc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|solutionrelative:qc automation\\newctc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|d:\\qc automation\\qc automation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|solutionrelative:qc automation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|D:\\QC Automation\\qc automation\\master.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|d:\\qc automation\\qc automation\\master.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|solutionrelative:qc automation\\master.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|D:\\QC Automation\\qc automation\\variable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5A03ABCE-C33F-4DAC-B8D5-9ACB6CA416BF}|QC Automation\\QC Automation.csproj|solutionrelative:qc automation\\variable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\QC Automation\\packages\\EPPlus.7.3.1\\readme.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:packages\\EPPlus.7.3.1\\readme.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,57 +26,58 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Variable.cs",
-              "DocumentMoniker": "D:\\QC Automation\\QC Automation\\Variable.cs",
-              "RelativeDocumentMoniker": "QC Automation\\Variable.cs",
-              "ToolTip": "D:\\QC Automation\\QC Automation\\Variable.cs",
-              "RelativeToolTip": "QC Automation\\Variable.cs",
-              "ViewState": "AgIAAGMAAAAAAAAAAAAnwHUAAAAyAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "NewCTC.cs",
+              "DocumentMoniker": "D:\\QC Automation\\QC Automation\\NewCTC.cs",
+              "RelativeDocumentMoniker": "QC Automation\\NewCTC.cs",
+              "ToolTip": "D:\\QC Automation\\QC Automation\\NewCTC.cs",
+              "RelativeToolTip": "QC Automation\\NewCTC.cs",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAYwJAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-13T05:54:35.347Z",
+              "WhenOpened": "2026-03-26T08:32:29.909Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Master.cs",
               "DocumentMoniker": "D:\\QC Automation\\QC Automation\\Master.cs",
               "RelativeDocumentMoniker": "QC Automation\\Master.cs",
               "ToolTip": "D:\\QC Automation\\QC Automation\\Master.cs",
               "RelativeToolTip": "QC Automation\\Master.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAYwFMAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAHEBAAAAAAAAAAAvwMQBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-13T05:54:19.934Z",
+              "WhenOpened": "2026-03-26T05:00:26Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "readme.txt",
-              "DocumentMoniker": "D:\\QC Automation\\packages\\EPPlus.7.3.1\\readme.txt",
-              "RelativeDocumentMoniker": "packages\\EPPlus.7.3.1\\readme.txt",
-              "ToolTip": "D:\\QC Automation\\packages\\EPPlus.7.3.1\\readme.txt",
-              "RelativeToolTip": "packages\\EPPlus.7.3.1\\readme.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2026-03-06T09:19:53.649Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\QC Automation\\QC Automation\\Program.cs",
               "RelativeDocumentMoniker": "QC Automation\\Program.cs",
               "ToolTip": "D:\\QC Automation\\QC Automation\\Program.cs",
               "RelativeToolTip": "QC Automation\\Program.cs",
-              "ViewState": "AgIAAFQAAAAAAAAAAAAowFkAAAARAAAAAAAAAA==",
+              "ViewState": "AgIAADUBAAAAAAAAAAAewEABAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-06T09:11:51.213Z",
+              "WhenOpened": "2026-03-23T11:01:34.989Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Variable.cs",
+              "DocumentMoniker": "D:\\QC Automation\\QC Automation\\Variable.cs",
+              "RelativeDocumentMoniker": "QC Automation\\Variable.cs",
+              "ToolTip": "D:\\QC Automation\\QC Automation\\Variable.cs",
+              "RelativeToolTip": "QC Automation\\Variable.cs",
+              "ViewState": "AgIAAAwBAAAAAAAAAAAnwBYBAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-23T09:30:46.235Z",
               "EditorCaption": ""
             }
           ]

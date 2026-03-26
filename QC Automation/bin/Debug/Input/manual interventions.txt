@@ -1,6 +1,0 @@
-1. Need to remove the bankname column twicely appearing in every master
-2. in twilio need to rename SHIFT_ALLOW_VARIABLE_1200 to 163 Shift Allowance
-3. in Musarubra need to rename 084 Stipend Shift renamed to 061 Shift1.
-3. Brooksolutions need to rename marriage gift and another.
-4. in search agency need to rename FLEXI_COMP_REIMBURSEMENT,066 One Time Bonus,064 Leave Encashment
-5. Brookfield INR_GRATUITY,INR_OTHER_EARNINGS,072 Additional Bonus,054 Notice payout,055 Wedding gift,

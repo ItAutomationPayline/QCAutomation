@@ -11,20 +11,52 @@ namespace QC_Automation
     {
         public static string basePath = AppDomain.CurrentDomain.BaseDirectory;
         public static Dictionary<string, Dictionary<string, string>> PreviousEmployeeMaster = new Dictionary<string, Dictionary<string, string>>();
+        public static Dictionary<string, Dictionary<string, string>> CurrentEmployeeMaster = new Dictionary<string, Dictionary<string, string>>();
         public static string inputFolder = Path.Combine(basePath, "Input");
         public static string outputRoot = Path.Combine(basePath, "Output");
-
         public static string payrollInputFile;
         public static string previousMasterFile;
         public static string currentMasterFile;
         public static string gtnFile;
-
+        public static string configFile;
         public static string runFolder;
         public static string clientName;
+        public static void DeleteColumnFromBothMasters()
+        {
+            string prevempmaster = Directory.GetFiles(inputFolder, "*.xlsx")
+                .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("previous")).FirstOrDefault();
+            string currempmaster = Directory.GetFiles(inputFolder, "*.xlsx")
+                .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("current")).FirstOrDefault();
+            using (var package = new ExcelPackage(new FileInfo(prevempmaster)))
+            {
+                var worksheet = package.Workbook.Worksheets[0];
+                // Column AF is column 32 (A=1, B=2, ..., AF=32)
+                if (worksheet.Cells[1,32].Text == "BankName") 
+                {
+                    worksheet.DeleteColumn(32);
+                    // Save the changes
+                    package.Save();
+                }
+            }
+            // Delete column AF from current master
+            using (var package = new ExcelPackage(new FileInfo(currempmaster)))
+            {
+                var worksheet = package.Workbook.Worksheets[0];
+                // Column AF is column 32 (A=1, B=2, ..., AF=32)
+                if (worksheet.Cells[1, 32].Text == "BankName")
+                {
+                    worksheet.DeleteColumn(32);
+                    // Save the changes
+                    package.Save();
+                }
+            }
+        }
         public static void FetchPreviousEmployeeMaster()
         {
             //string[] referencefile = Directory.GetFiles((inputFolder), "*previous*.xlsx");
-            string empmaster = Directory.GetFiles(inputFolder, "*previous*.xlsx").First();
+            string empmaster = Directory.GetFiles(inputFolder, "*.xlsx")
+                   .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("previous")).FirstOrDefault();
+       
             using (var package = new ExcelPackage(new FileInfo(empmaster)))
             {
                 var worksheet = package.Workbook.Worksheets[0];
@@ -47,62 +79,90 @@ namespace QC_Automation
                 }
             }
         }
+        public static void FetchCurrentEmployeeMaster()
+        {
+            //string[] referencefile = Directory.GetFiles((inputFolder), "*previous*.xlsx");
+            string empmaster = Directory.GetFiles(inputFolder, "*.xlsx")
+                 .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("current")).FirstOrDefault();
+            using (var package = new ExcelPackage(new FileInfo(empmaster)))
+            {
+                var worksheet = package.Workbook.Worksheets[0];
+                int endRow = worksheet.Dimension.End.Row;
+                int endCol = worksheet.Dimension.End.Column;
+
+                for (int row = 2; row <= endRow; row++) // skip header row
+                {
+                    string outerKey = worksheet.Cells[row, 1].Text;
+                    if (string.IsNullOrWhiteSpace(outerKey))
+                        continue;
+                    var innerDict = new Dictionary<string, string>();
+                    for (int col = 2; col <= endCol; col++) // from column 2 onward
+                    {
+                        string header = worksheet.Cells[1, col].Text;
+                        string value = worksheet.Cells[row, col].Text;
+                        innerDict[header] = value;
+                    }
+                    CurrentEmployeeMaster[outerKey] = innerDict;
+                }
+            }
+        }
         public static void Main(string[] args)
         {
             try
             {
                 Console.WriteLine("Drop files in INPUT folder and press ENTER");
                 Console.ReadLine();
-
                 LocateFiles();
-
                 PrepareClientFolder(payrollInputFile);
-
                 //-----------------------------------
                 // GENERATE MASTER
                 //-----------------------------------
+                DeleteColumnFromBothMasters();
                 FetchPreviousEmployeeMaster();
+                FetchCurrentEmployeeMaster();
                 Master.GenerateNewMaster();
-
                 //-----------------------------------
                 // LOAD DATA
                 //-----------------------------------
-
                 Master.LoadMasterData();
                 Master.LoadGTNData();
-
                 //-----------------------------------
                 // COMPARE
                 //-----------------------------------
-
-                Master.CompareMasterWithInputColumns("BirthDate", "Joiner and Changes", "Date of Birth");
-                Master.CompareMasterWithInputColumns("MaritalStatus", "Joiner and Changes", "Marital Status");
-                Master.CompareMasterWithInputColumns("Pension Scheme", "Joiner and Changes", "Employee Pension Scheme");
-                Master.CompareMasterWithInputColumns("PANo", "Joiner and Changes", "Permanent Account Number (PAN)");
-                Master.CompareMasterWithInputColumns("UAN", "Joiner and Changes", "Universal Account Number (UAN)");
-                Master.CompareMasterWithInputColumns("Designation", "Joiner and Changes", "Job Title");
-                Master.CompareMasterWithInputColumns("Nationality", "Joiner and Changes", "Nationality");
-                Master.CompareMasterWithInputColumns("Gender", "Joiner and Changes ", "Gender");
-                Master.CompareMasterWithInputColumns("JoinedOn", "Joiner and Changes", "Payroll Start Date");
-                Master.CompareMasterWithInputColumns("Email", "Joiner and Changes", "Email Address");
-                Master.CompareMasterWithInputColumns("PRAN", "Joiner and Changes", "PRAN Number");
+                Master.CompareInputWithMasterColumns("BirthDate", "Joiner and Changes", "Date of Birth");
+                Master.CompareInputWithMasterColumns("MaritalStatus", "Joiner and Changes", "Marital Status");
+                Master.CompareInputWithMasterColumns("Pension Scheme", "Joiner and Changes", "Employee Pension Scheme");
+                Master.CompareInputWithMasterColumns("PANo", "Joiner and Changes", "Permanent Account Number (PAN)");
+                Master.CompareInputWithMasterColumns("UAN", "Joiner and Changes", "Universal Account Number (UAN)");
+                Master.CompareInputWithMasterColumns("Designation", "Joiner and Changes", "Job Title");
+                Master.CompareInputWithMasterColumns("Nationality", "Joiner and Changes", "Nationality");
+                Master.CompareInputWithMasterColumns("Gender", "Joiner and Changes ", "Gender");
+                Master.CompareInputWithMasterColumns("JoinedOn", "Joiner and Changes", "Payroll Start Date");
+                Master.CompareInputWithMasterColumns("Email", "Joiner and Changes", "Email Address");
+                Master.CompareInputWithMasterColumns("PRAN", "Joiner and Changes", "PRAN Number");
                 using (var p = new ExcelPackage(new FileInfo(payrollInputFile)))
                 {
                     bool sheetExists = p.Workbook.Worksheets["Beneficiaries Data"] != null;
                     if (sheetExists)
                     {
-                        Master.CompareMasterWithInputColumns("BankName", "Beneficiaries Data", "Bank Name");
-                        Master.CompareMasterWithInputColumns("NameAsPerBank", "Beneficiaries Data", "Beneficiary Name");
-                        Master.CompareMasterWithInputColumns("IFSC", "Beneficiaries Data", "Sort Code");
-                        Master.CompareMasterWithInputColumns("AccountNo", "Beneficiaries Data", "Account Number");
+                        Master.CompareInputWithMasterColumns("BankName", "Beneficiaries Data", "Bank Name");
+                        Master.CompareInputWithMasterColumns("NameAsPerBank", "Beneficiaries Data", "Beneficiary Name");
+                        Master.CompareInputWithMasterColumns("IFSC", "Beneficiaries Data", "Sort Code");
+                        Master.CompareInputWithMasterColumns("AccountNo", "Beneficiaries Data", "Account Number");
                     }
                     sheetExists = p.Workbook.Worksheets["Leavers Data"] != null;
                     if (sheetExists)
                     {
-                        Master.CompareMasterWithInputColumns("ResignedDate", "Leavers Data", "Payroll End Date");
+                        Master.CompareInputWithMasterColumns("ResignedDate", "Leavers Data", "Payroll End Date");
+                    }
+                    sheetExists = p.Workbook.Worksheets["Payments and Deductions"] != null;
+                    if (sheetExists)
+                    {
+                        Master.CompareInputWithMasterColumns("ResignedDate", "Leavers Data", "Payroll End Date");
                     }
                 }
                 Variable.CompareVariableWithGTN(payrollInputFile);
+                NewCTC.CompareNewCTCWithMaster(payrollInputFile);
                 //------------------------------------
                 // OUTPUT
                 //------------------------------------
@@ -127,9 +187,12 @@ namespace QC_Automation
         public static void LocateFiles()
         {
             payrollInputFile = Directory.GetFiles(inputFolder, "*Payroll_Data*.xlsx").First();
-            previousMasterFile = Directory.GetFiles(inputFolder, "*previous*.xlsx").First();
-            currentMasterFile = Directory.GetFiles(inputFolder, "*current*.xlsx").First();
-            gtnFile = Directory.GetFiles(inputFolder, "*gtn*.xlsx").First();
+            previousMasterFile = Directory.GetFiles(inputFolder, "*.xlsx")
+                   .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("previous")).FirstOrDefault();
+            currentMasterFile = Directory.GetFiles(inputFolder, "*.xlsx")
+                   .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("current")).FirstOrDefault();
+            gtnFile = Directory.GetFiles(inputFolder, "*.xlsx")
+                   .Where(f => f.ToLower().Contains("gtn") && f.ToLower().Contains("gtn")).FirstOrDefault();
 
             Console.WriteLine("Using Payroll Data : " + Path.GetFileName(payrollInputFile));
             Console.WriteLine("Using Previous Master : " + Path.GetFileName(previousMasterFile));
@@ -212,7 +275,7 @@ namespace QC_Automation
         }
 
         //-----------------------------------
-        // SAVE OUTPUT
+        /// SAVE OUTPUT
         //-----------------------------------
 
         public static void SaveOutput()
@@ -250,6 +313,33 @@ namespace QC_Automation
 
                 package.SaveAs(new FileInfo(outputFile));
             }
+        }
+        public static (int year, int month) ExtractYearMonthFromFileName(string fileName)
+        {
+            string nameWithoutExtension = Path.GetFileNameWithoutExtension(fileName);
+            string[] parts = nameWithoutExtension.Split('_');
+
+            // Find index of "Payroll_Data"
+            int payrollIndex = Array.FindIndex(parts, p => p.Equals("Payroll", StringComparison.OrdinalIgnoreCase));
+
+            if (payrollIndex < 2)
+                throw new Exception("Invalid file name format");
+
+            // Date is just before "Payroll"
+            string datePart = parts[payrollIndex - 1];
+
+            // Month is before date
+            string monthName = parts[payrollIndex - 2];
+
+            int year = int.Parse(datePart.Substring(0, 4));
+
+            int month = DateTime.ParseExact(
+                monthName,
+                "MMMM",
+                System.Globalization.CultureInfo.InvariantCulture
+            ).Month;
+
+            return (year, month);
         }
     }
 }

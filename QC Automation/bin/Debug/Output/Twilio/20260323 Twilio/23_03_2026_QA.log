@@ -1,0 +1,116 @@
+23-03-2026 15:06:14 : Units calculation failed : 241498 150 Leave Encashment
+23-03-2026 15:06:14 : Units calculation failed : 251358 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 251357 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 222006 150 Leave Encashment
+23-03-2026 15:06:14 : Units calculation failed : 220995 150 Leave Encashment
+23-03-2026 15:06:14 : Units calculation failed : 214758 150 Leave Encashment
+23-03-2026 15:06:14 : Units calculation failed : 220994 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 241634 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 251163 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 223084 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 223060 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 223011 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 230713 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 230697 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 230697 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 241567 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 222947 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 222906 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 210799 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 210799 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 210752 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 210327 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 213553 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 230538 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 222651 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 213369 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 213369 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 201445 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 214750 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 213281 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 230358 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 230358 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 241028 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 201029 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 230307 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 201023 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 230258 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 214523 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 214523 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 241927 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 241927 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 250508 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 230252 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 241882 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 241882 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 221583 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 212243 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 230047 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 231340 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 212029 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 231009 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 230998 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 230998 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 230808 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 230808 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 230776 151 Over Time
+23-03-2026 15:06:14 : Units calculation failed : 230844 164 Holiday Pay
+23-03-2026 15:06:14 : Units calculation failed : 214501 150 Leave Encashment
+23-03-2026 15:08:58 : ( (71995.00  +   35998.00  +   0.00  +   71993.67  +   0.00 )  /  30)  *  value
+23-03-2026 15:08:58 : 792000.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 792000.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : ( (247092.00  +   98837.00  +   0.00  +   271802.00  +   0.00 )  /  30)  *  value
+23-03-2026 15:08:58 : ( (24686.00  +   12343.00  +   0.00  +   24687.00  +   0.00 )  /  30)  *  value
+23-03-2026 15:08:58 : ( (298107.00  +   119243.00  +   0.00  +   327916.67  +   0.00 )  /  30)  *  value
+23-03-2026 15:08:58 : 1273410.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1150000.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 2100000.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 3313464.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1936124.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 2009448.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1884690.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1313235.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1313235.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 846670.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 2377032.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1536942.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1480050.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1480050.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 2801700.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 2196972.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 2012800.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 832020.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1967840.04 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1480050.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1480050.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 2029171.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 3038310.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 2722500.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1357010.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1357010.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 2484000.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 3329011.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1885229.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 2238272.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1357010.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1858524.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1858524.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1400000.04 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1400000.04 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1200000.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 2103492.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 815840.04 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 815840.04 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 2349148.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 6141744.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1374310.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 3355000.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 2940464.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1004256.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1450032.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1450032.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1931675.00 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1931675.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : 1007840.04 / 12 / previousmonthtotaldays / 8 * 2 * value
+23-03-2026 15:08:58 : 1775760.00 / 12 / previousmonthtotaldays * value
+23-03-2026 15:08:58 : ( (389426.00  +   155770.00  +   0.00  +   408898.00  +   19471.00 )  /  30)  *  value

@@ -18,8 +18,11 @@ namespace QC_Automation
 
         public static Dictionary<string, Dictionary<string, string>> MasterData
             = new Dictionary<string, Dictionary<string, string>>();
-
+        public static HashSet<string> newjoiners=new HashSet<string>();
         public static Dictionary<string, Dictionary<string, string>> CurrentGTNData
+            = new Dictionary<string, Dictionary<string, string>>();
+        // Column → (EmpId → NewValue)
+        public static Dictionary<string, Dictionary<string, string>> MasterChanges
             = new Dictionary<string, Dictionary<string, string>>();
         public static string ReplaceAmountPlaceholders(string formula, string empId)
         {
@@ -34,9 +37,9 @@ namespace QC_Automation
                 string innerKey = match.Groups[1].Value.Trim(); // e.g., 001 Basic Salary
                 string replacementValue = "0";                  // default fallback
 
-                if (Program.PreviousEmployeeMaster != null && Program.PreviousEmployeeMaster.ContainsKey(empId))
+                if (Program.CurrentEmployeeMaster != null && Program.CurrentEmployeeMaster.ContainsKey(empId))
                 {
-                    var innerDict = Program.PreviousEmployeeMaster[empId];
+                    var innerDict = Program.CurrentEmployeeMaster[empId];
 
                     if (innerDict.ContainsKey(innerKey))
                     {
@@ -66,39 +69,36 @@ namespace QC_Automation
         //-----------------------------------------
         // GENERATE NEW MASTER
         //-----------------------------------------
-        public static int GetPreviousMonthTotalDays()
-        {
-            DateTime today = DateTime.Today;
-
-            // Move to the previous month
-            int year = today.Month == 1 ? today.Year - 1 : today.Year;
-            int month = today.Month == 1 ? 12 : today.Month - 1;
-
-            // Get total days in that month
-            int daysInPreviousMonth = DateTime.DaysInMonth(year, month);
-
-            return daysInPreviousMonth;
-        }
-       
         public static int GetCurrentMonthTotalDays()
         {
-            DateTime today = DateTime.Today;
+            var (year, month) = Program.ExtractYearMonthFromFileName(Path.GetFileName(Program.payrollInputFile));
+            return DateTime.DaysInMonth(year, month);
+        }
+        public static int GetPreviousMonthTotalDays()
+        {
+            var (year, month) = Program.ExtractYearMonthFromFileName(Path.GetFileName(Program.payrollInputFile));
 
-            // Move to the previous month
-            int year = today.Year;
-            int month = today.Month ;
+            if (month == 1)
+            {
+                month = 12;
+                year -= 1;
+            }
+            else
+            {
+                month -= 1;
+            }
 
-            // Get total days in that month
-            int daysInPreviousMonth = DateTime.DaysInMonth(year, month);
-
-            return daysInPreviousMonth;
+            return DateTime.DaysInMonth(year, month);
         }
         public static void GenerateNewMaster()
         {
             try
             {
-                string prevMaster = Directory.GetFiles(sourceFolder, "*previous*.xlsx").First();
-                string currMaster = Directory.GetFiles(sourceFolder, "*current*.xlsx").First();
+                string prevMaster = Directory.GetFiles(sourceFolder, "*.xlsx")
+                    .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("previous")).FirstOrDefault();
+
+                string currMaster = Directory.GetFiles(sourceFolder, "*.xlsx")
+                    .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("current")).FirstOrDefault();
 
                 string outputMaster = Path.Combine(Program.runFolder, "New_Master.xlsx");
 
@@ -165,7 +165,7 @@ namespace QC_Automation
 
                             if (isNewEmployee)
                             {
-                                // GREEN → New employee
+                                newjoiners.Add(empId);
                                 newSheet.Cells[newRow, c].Style.Fill.PatternType =
                                     OfficeOpenXml.Style.ExcelFillStyle.Solid;
 
@@ -184,6 +184,14 @@ namespace QC_Automation
 
                                     newSheet.Cells[newRow, c].Style.Fill.BackgroundColor
                                         .SetColor(System.Drawing.Color.Red);
+                                    string columnName = currSheet.Cells[1, c].Text.Trim();
+
+                                    // Initialize column
+                                    if (!MasterChanges.ContainsKey(columnName))
+                                        MasterChanges[columnName] = new Dictionary<string, string>();
+
+                                    // Store empId → NEW value
+                                    MasterChanges[columnName][empId] = currValue;
                                 }
                             }
                         }
@@ -292,8 +300,9 @@ namespace QC_Automation
         {
             try
             {
-                string gtnFile = Directory.GetFiles(sourceFolder, "*gtn*.xlsx").First();
-
+                //string gtnFile = Directory.GetFiles(sourceFolder, "*gtn*.xlsx").First();
+                string gtnFile = Directory.GetFiles(sourceFolder, "*.xlsx")
+                   .Where(f => f.ToLower().Contains("gtn") && f.ToLower().Contains("gtn")).FirstOrDefault();
                 using (var package = new ExcelPackage(new FileInfo(gtnFile)))
                 {
                     var sheet = package.Workbook.Worksheets[0];
@@ -330,14 +339,14 @@ namespace QC_Automation
         // COMPARE
         //-----------------------------------------
 
-        public static void CompareMasterWithInputColumns(string masterColumnName, string inputSheetName, string inputColumnName)
+        public static void CompareInputWithMasterColumns(string masterColumnName, string inputSheetName, string inputColumnName)
         {
             try
             {
                 string inputFile = Directory.GetFiles(sourceFolder, "*Payroll_Data*.xlsx")
                     .OrderByDescending(f => new FileInfo(f).CreationTime)
                     .First();
-
+                Dictionary<string, string> inputTracker = new Dictionary<string, string>();
                 using (var inputPackage = new ExcelPackage(new FileInfo(inputFile)))
                 {
                     var inputSheet = inputPackage.Workbook.Worksheets[getSheetNumber(inputFile, inputSheetName)];
@@ -353,7 +362,7 @@ namespace QC_Automation
                             continue;
 
                         string inputValue = inputSheet.Cells[r, inputCol].Text.Trim();
-
+                        inputTracker[empId] = inputValue;
                         if (MasterData.ContainsKey(empId))
                         {
                             if (MasterData[empId].ContainsKey(masterColumnName))
@@ -386,6 +395,69 @@ namespace QC_Automation
                         {
                             string diff = $"{empId} | {masterColumnName} | Master:Not exist | Input:{inputValue} | Sheet:{inputSheetName}";
                             Differences.Add(diff);
+                        }
+                    }
+                    //-------------------------------------
+                    // MASTER CHANGE vs INPUT VALIDATION
+                    //-------------------------------------
+
+                    if (MasterChanges.ContainsKey(masterColumnName))
+                    {
+                        var changedEmployees = MasterChanges[masterColumnName];
+
+                        foreach (var emp in changedEmployees)
+                        {
+                            string empId = emp.Key;
+                            string masterChangedValue = emp.Value;
+
+                            // Normalize master value
+                            string normalizedMaster = masterChangedValue;
+
+                            if (masterColumnName.ToLower().Contains("marital"))
+                            {
+                                normalizedMaster = normalizedMaster.Replace("Bachelor", "B")
+                                                                   .Replace("Married", "M")
+                                                                   .Replace("Widowed", "W")
+                                                                   .Replace("Spinster", "B");
+                            }
+
+                            if (masterColumnName.ToLower().Contains("bank"))
+                            {
+                                normalizedMaster = normalizedMaster.ToLower().Replace("pvt", "").Replace("ltd", "").Replace("branch", "");
+                            }
+
+                            // 🔴 CASE 1: EmpId NOT present in input
+                            if (!inputTracker.ContainsKey(empId))
+                            {
+                                string diff = $"{empId} | {masterColumnName} |Master:{masterChangedValue}  | Changed in Master but NOT present in Input";
+                                Differences.Add(diff);
+                            }
+                            else
+                            {
+                                string inputValue = inputTracker[empId];
+                                string normalizedInput = inputValue;
+
+                                // Apply same normalization to input
+                                if (masterColumnName.ToLower().Contains("marital"))
+                                {
+                                    normalizedInput = normalizedInput.Replace("Bachelor", "B")
+                                                                     .Replace("Married", "M")
+                                                                     .Replace("Widowed", "W")
+                                                                     .Replace("Spinster", "B");
+                                }
+
+                                if (masterColumnName.ToLower().Contains("bank"))
+                                {
+                                    normalizedInput = normalizedInput.ToLower().Replace("pvt", "").Replace("ltd", "").Replace("branch", "");
+                                }
+
+                                // 🔴 CASE 2: Value NOT updated in input
+                                if (ShrinkString(normalizedInput) != ShrinkString(normalizedMaster))
+                                {
+                                    string diff = $"{empId} | {masterColumnName} | Master:{masterChangedValue}  |  Input:{inputValue} |Master change NOT matched in Input";
+                                    //Differences.Add(diff);
+                                }
+                            }
                         }
                     }
                 }
