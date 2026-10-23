@@ -47,49 +47,29 @@ namespace QC_Automation
 
                         if (!double.TryParse(replacementValue, out _))
                         {
-                            Log($"HRID: {empId} has invalid numeric value '{replacementValue}' for key '{innerKey}'.");
+                            Program.Log($"HRID: {empId} has invalid numeric value '{replacementValue}' for key '{innerKey}'.");
                             replacementValue = "0";
                         }
                     }
                     else
                     {
-                        Log($"HRID: {empId} does not contain key '{innerKey}' in EmployeeMaster.");
+                        Program.Log($"HRID: {empId} does not contain key '{innerKey}' in EmployeeMaster.");
                     }
                 }
                 else
                 {
-                    Log($"HRID: {empId} not found in EmployeeMaster.");
+                    Program.Log($"HRID: {empId} not found in EmployeeMaster.");
                 }
 
                 formula = formula.Replace(fullMatch, replacementValue);
             }
-            Log(formula);
+            Program.Log(formula);
             return formula;
         }
         //-----------------------------------------
         // GENERATE NEW MASTER
         //-----------------------------------------
-        public static int GetCurrentMonthTotalDays()
-        {
-            var (year, month) = Program.ExtractYearMonthFromFileName(Path.GetFileName(Program.payrollInputFile));
-            return DateTime.DaysInMonth(year, month);
-        }
-        public static int GetPreviousMonthTotalDays()
-        {
-            var (year, month) = Program.ExtractYearMonthFromFileName(Path.GetFileName(Program.payrollInputFile));
-
-            if (month == 1)
-            {
-                month = 12;
-                year -= 1;
-            }
-            else
-            {
-                month -= 1;
-            }
-
-            return DateTime.DaysInMonth(year, month);
-        }
+        
         public static void GenerateNewMaster()
         {
             try
@@ -176,7 +156,7 @@ namespace QC_Automation
                             {
                                 string prevValue = prevData[empId][c];
 
-                                if (ShrinkString(prevValue) != ShrinkString(currValue))
+                                if (Program.ShrinkString(prevValue) != Program.ShrinkString(currValue))
                                 {
                                     // Red → Value changed
                                     newSheet.Cells[newRow, c].Style.Fill.PatternType =
@@ -246,7 +226,7 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Log("GenerateNewMaster Error : " + ex.Message);
+                Program.Log("GenerateNewMaster Error : " + ex.Message);
             }
         }
 
@@ -288,7 +268,7 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Log("LoadMasterData Error : " + ex.Message);
+                Program.Log("LoadMasterData Error : " + ex.Message);
             }
         }
 
@@ -331,7 +311,7 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Log("LoadGTNData Error : " + ex.Message);
+                Program.Log("LoadGTNData Error : " + ex.Message);
             }
         }
 
@@ -349,9 +329,9 @@ namespace QC_Automation
                 Dictionary<string, string> inputTracker = new Dictionary<string, string>();
                 using (var inputPackage = new ExcelPackage(new FileInfo(inputFile)))
                 {
-                    var inputSheet = inputPackage.Workbook.Worksheets[getSheetNumber(inputFile, inputSheetName)];
+                    var inputSheet = inputPackage.Workbook.Worksheets[Program.getSheetNumber(inputFile, inputSheetName)];
 
-                    int inputCol = getColumnNumber(inputFile, inputSheetName, inputColumnName);
+                    int inputCol = Program.getColumnNumber(inputFile, inputSheetName, inputColumnName);
                     int lastRow = inputSheet.Dimension.End.Row;
 
                     for (int r = 2; r <= lastRow; r++)
@@ -384,7 +364,7 @@ namespace QC_Automation
                                     inputValue = inputValue.ToLower().Replace("ltd", "");
                                     inputValue = inputValue.ToLower().Replace("branch", "");
                                 }
-                                if (ShrinkString(masterValue) != ShrinkString(inputValue))
+                                if (Program.ShrinkString(masterValue) != Program.ShrinkString(inputValue))
                                 {
                                     string diff = $"{empId} | {masterColumnName} | Master:{masterValue} | Input:{inputValue} | Sheet:{inputSheetName}";
                                     Differences.Add(diff);
@@ -452,7 +432,7 @@ namespace QC_Automation
                                 }
 
                                 // 🔴 CASE 2: Value NOT updated in input
-                                if (ShrinkString(normalizedInput) != ShrinkString(normalizedMaster))
+                                if (Program.ShrinkString(normalizedInput) != Program.ShrinkString(normalizedMaster))
                                 {
                                     string diff = $"{empId} | {masterColumnName} | Master:{masterChangedValue}  |  Input:{inputValue} |Master change NOT matched in Input";
                                     //Differences.Add(diff);
@@ -464,93 +444,10 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Log("Compare Error : " + ex.Message +masterColumnName + inputSheetName + inputColumnName);
+                Program.Log("Compare Error : " + ex.Message +masterColumnName + inputSheetName + inputColumnName);
             }
         }
 
-        //-----------------------------------------
-        // UTILITIES
-        //-----------------------------------------
-
-        public static string ShrinkString(string input)
-        {
-            if (input == null) return "";
-
-            return input.ToLower().Trim().Replace(" ", "");
-        }
-        public static int getSheetNumber(string filepath, string worksheetname)
-        {
-            try
-            {
-                worksheetname = ShrinkString(worksheetname);
-
-                using (var package = new ExcelPackage(new FileInfo(filepath)))
-                {
-                    int worksheetCount = package.Workbook.Worksheets.Count;
-
-                    for (int i = 0; i < worksheetCount; i++)
-                    {
-                        string temp = ShrinkString(package.Workbook.Worksheets[i].Name);
-
-                        if (temp.Equals(worksheetname))
-                            return i;
-                    }
-
-                    Log(worksheetname + " sheet was not found in " + Path.GetFileName(filepath));
-                    return 0;
-                }
-            }
-            catch (Exception e)
-            {
-                Log("getSheetNumber Error : " + e.Message);
-                throw;
-            }
-        }
-        public static int getColumnNumber(string filepath, string sheetName, string columnName)
-        {
-            
-            columnName = ShrinkString(columnName);
-
-            using (var package = new ExcelPackage(new FileInfo(filepath)))
-            {
-                var sheet = package.Workbook.Worksheets[getSheetNumber(filepath,sheetName)];
-
-                int rows = sheet.Dimension.End.Row;
-                int cols = sheet.Dimension.End.Column;
-
-                for (int r = 1; r <= rows; r++)
-                {
-                    for (int c = 1; c <= cols; c++)
-                    {
-                        string sheettext = sheet.Cells[r, c].Text.Replace("Partner Pay Element Short Code","Pay Element Short Code");
-
-                        if (ShrinkString(sheettext) == columnName)
-                            return c;
-                    }
-                }
-            }
-
-            return -1;
-        }
-
-        //-----------------------------------------
-        // LOG
-        //-----------------------------------------
-
-        public static void Log(string message)
-        {
-            try
-            {
-                string logFile = Path.Combine(Program.runFolder,
-                    DateTime.Now.ToString("dd_MM_yyyy") + "_QA.log");
-
-                File.AppendAllText(logFile,
-                    $"{DateTime.Now} : {message}{Environment.NewLine}");
-            }
-            catch
-            {
-                Console.WriteLine("Logging failed.");
-            }
-        }
+        
     }
 }

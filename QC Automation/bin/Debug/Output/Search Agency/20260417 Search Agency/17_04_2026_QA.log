@@ -1,0 +1,209 @@
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 054 Gratuity → 051 Gratuity
+17-04-2026 14:39:55 : Column renamed: 066 One Time Bonus → 056 One Time Bonus
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 066 One Time Bonus → 056 One Time Bonus
+17-04-2026 14:39:55 : Column renamed: 517 ADS → 520 ADS
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 066 One Time Bonus → 056 One Time Bonus
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 066 One Time Bonus → 056 One Time Bonus
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 054 Gratuity → 051 Gratuity
+17-04-2026 14:39:55 : Column renamed: 054 Gratuity → 051 Gratuity
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 054 Gratuity → 051 Gratuity
+17-04-2026 14:39:55 : Column renamed: 064 Leave Encashment → 050 Leave Encashment
+17-04-2026 14:39:55 : Column renamed: 059 Joining Bonus → 055 Joining Bonus
+17-04-2026 14:39:55 : Column renamed: 059 Joining Bonus → 055 Joining Bonus
+17-04-2026 14:39:56 : Max((1400000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 58333.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1400000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1400000.00 / 12)  -  (58333.00 + 23333.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1523|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1523|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((2200000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 91667.00 * 40 / 100
+17-04-2026 14:39:56 : Min((2200000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (2200000.00 / 12)  -  (91667.00 + 36667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1524|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1524|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1524|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((3500000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 145833.00 * 40 / 100
+17-04-2026 14:39:56 : Min((3500000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (3500000.00 / 12)  -  (145833.00 + 58333.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1525|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1525|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1525|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((892500.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 37188.00 * 40 / 100
+17-04-2026 14:39:56 : Min((892500.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (892500.00 / 12)  -  (37188.00 + 14875.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1526|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1526|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1526|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1450000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 60417.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1450000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1450000.00 / 12)  -  (60417.00 + 24167.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1527|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1527|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1527|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((700000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 29167.00 * 40 / 100
+17-04-2026 14:39:56 : Min((700000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (700000.00 / 12)  -  (29167.00 + 11667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1528|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1528|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1528|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1600000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 66667.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1600000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1600000.00 / 12)  -  (66667.00 + 26667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1529|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1529|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((0.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 29167.00 * 40 / 100
+17-04-2026 14:39:56 : Min((0.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (0.00 / 12)  -  (29167.00 + 11667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1530|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1530|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1530|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1300000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 54167.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1300000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1300000.00 / 12)  -  (54167.00 + 21667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1531|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1531|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((0.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 75000.00 * 40 / 100
+17-04-2026 14:39:56 : Min((0.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (0.00 / 12)  -  (75000.00 + 30000.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1532|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1532|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1900000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 79167.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1900000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1900000.00 / 12)  -  (79167.00 + 31667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1533|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1533|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1533|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1400000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 58333.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1400000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1400000.00 / 12)  -  (58333.00 + 23333.00 + 4167.00 + 7000.00)
+17-04-2026 14:39:56 : TSAIN1534|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1534|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1534|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((2800000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 116667.00 * 40 / 100
+17-04-2026 14:39:56 : Min((2800000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (2800000.00 / 12)  -  (116667.00 + 46667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1535|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1535|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((3800000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 158333.00 * 40 / 100
+17-04-2026 14:39:56 : Min((3800000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (3800000.00 / 12)  -  (158333.00 + 63333.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1536|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1536|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1536|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((500000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 21300.00 * 40 / 100
+17-04-2026 14:39:56 : Min((500000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (500000.00 / 12)  -  (21300.00 + 8520.00 + 3472.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1537|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1537|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1537|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((9000000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 375000.00 * 40 / 100
+17-04-2026 14:39:56 : Min((9000000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (9000000.00 / 12)  -  (375000.00 + 150000.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1538|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1538|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((500000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 21300.00 * 40 / 100
+17-04-2026 14:39:56 : Min((500000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (500000.00 / 12)  -  (21300.00 + 8520.00 + 3472.00 + 2556.00)
+17-04-2026 14:39:56 : TSAIN1539|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1539|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1539|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((500000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 21300.00 * 40 / 100
+17-04-2026 14:39:56 : Min((500000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (500000.00 / 12)  -  (21300.00 + 8520.00 + 3472.00 + 2556.00)
+17-04-2026 14:39:56 : TSAIN1540|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1540|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1540|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((500000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 21300.00 * 40 / 100
+17-04-2026 14:39:56 : Min((500000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (500000.00 / 12)  -  (21300.00 + 8520.00 + 3472.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1541|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1541|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1541|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1050000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 43750.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1050000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1050000.00 / 12)  -  (43750.00 + 17500.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1542|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1542|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1542|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1350000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 56250.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1350000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1350000.00 / 12)  -  (56250.00 + 22500.00 + 4167.00 + 6750.00)
+17-04-2026 14:39:56 : TSAIN1543|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1543|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1543|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1100000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 45833.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1100000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1100000.00 / 12)  -  (45833.00 + 18333.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1544|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1544|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1000000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 41667.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1000000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1000000.00 / 12)  -  (41667.00 + 16667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1545|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1545|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1545|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((750000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 31250.00 * 40 / 100
+17-04-2026 14:39:56 : Min((750000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (750000.00 / 12)  -  (31250.00 + 12500.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1546|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1546|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1546|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((2200000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 91667.00 * 40 / 100
+17-04-2026 14:39:56 : Min((2200000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (2200000.00 / 12)  -  (91667.00 + 36667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1547|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1547|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1547|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1150000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 47917.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1150000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1150000.00 / 12)  -  (47917.00 + 19167.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1549|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1549|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1549|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1100000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 45833.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1100000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1100000.00 / 12)  -  (45833.00 + 18333.00 + 4167.00 + 5500.00)
+17-04-2026 14:39:56 : TSAIN1550|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1550|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1550|007 SA Recurri|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : Max((1600000.00 / 12)  *  0.5, 21300)
+17-04-2026 14:39:56 : 66667.00 * 40 / 100
+17-04-2026 14:39:56 : Min((1600000.00  /  12)  /  12, 4167)
+17-04-2026 14:39:56 : (1600000.00 / 12)  -  (66667.00 + 26667.00 + 4167.00 + 1800.00)
+17-04-2026 14:39:56 : TSAIN1551|510 Lunch Coupons Deduction|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1551|515 Group Health Insurance De|PayElement Missing → treated as 0
+17-04-2026 14:39:56 : TSAIN1551|007 SA Recurri|PayElement Missing → treated as 0

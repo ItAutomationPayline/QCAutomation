@@ -1,0 +1,104 @@
+27-03-2026 14:10:34 : ( 25667.00  +   15400.00  +   0.00  +   20020.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:10:34 : ( 20000.00  +   12000.00  +   0.00  +   15600.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:10:34 : ( 66667.00  +   40000.00  +   5000.00  +   47000.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:10:34 : ( 34744.00  +   20846.00  +   0.00  +   27101.45  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:10:34 : ( 24000.00  +   14400.00  +   0.00  +   18719.49  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:10:34 : ( 25300.00  +   15180.00  +   0.00  +   19734.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:10:34 : ( 76667.00  +   46000.00  +   5000.00  +   44800.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:10:34 : 603576|003 Conveyance Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603576|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603576|006 Meal Card|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603576|007 Children Education Allowa|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603576|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603576|009 Employer NPS|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603576|010 Car Lease|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 46667.00  *  12 / 100
+27-03-2026 14:10:34 : 603578|001 Basic Pay and DA|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|002 House Rent Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|003 Conveyance Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|004 Flexi Benefit Plan|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|006 Meal Card|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|007 Children Education Allowa|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|009 Employer NPS|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603578|010 Car Lease|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 91667.00  *  12 / 100
+27-03-2026 14:10:34 : 603592|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603592|006 Meal Card|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603592|007 Children Education Allowa|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603592|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603592|009 Employer NPS|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603592|010 Car Lease|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 50000.00  *  12 / 100
+27-03-2026 14:10:34 : 603600|001 Basic Pay and DA|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|002 House Rent Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|003 Conveyance Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|004 Flexi Benefit Plan|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|006 Meal Card|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|007 Children Education Allowa|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|009 Employer NPS|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603600|010 Car Lease|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 76667.00  *  12 / 100
+27-03-2026 14:10:34 : 603603|003 Conveyance Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603603|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603603|006 Meal Card|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603603|007 Children Education Allowa|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603603|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603603|009 Employer NPS|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 603603|010 Car Lease|Input:PayElement Not Found in Payments|Input
+27-03-2026 14:10:34 : 20000.00  *  12 / 100
+27-03-2026 14:26:52 : ( 25667.00  +   15400.00  +   0.00  +   20020.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:26:52 : ( 20000.00  +   12000.00  +   0.00  +   15600.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:26:52 : ( 66667.00  +   40000.00  +   5000.00  +   47000.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:26:52 : ( 34744.00  +   20846.00  +   0.00  +   27101.45  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:26:52 : ( 24000.00  +   14400.00  +   0.00  +   18719.49  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:26:52 : ( 25300.00  +   15180.00  +   0.00  +   19734.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:26:52 : ( 76667.00  +   46000.00  +   5000.00  +   44800.00  +   0.00  +   0.00  +   0.00  )  /  30   *  value
+27-03-2026 14:26:53 : 603576|003 Conveyance Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603576|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603576|006 Meal Card|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603576|007 Children Education Allowa|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603576|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603576|009 Employer NPS|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603576|010 Car Lease|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 46667.00  *  12 / 100
+27-03-2026 14:26:53 : 603578|001 Basic Pay and DA|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|002 House Rent Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|003 Conveyance Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|004 Flexi Benefit Plan|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|006 Meal Card|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|007 Children Education Allowa|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|009 Employer NPS|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603578|010 Car Lease|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 91667.00  *  12 / 100
+27-03-2026 14:26:53 : 603592|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603592|006 Meal Card|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603592|007 Children Education Allowa|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603592|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603592|009 Employer NPS|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603592|010 Car Lease|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 50000.00  *  12 / 100
+27-03-2026 14:26:53 : 603600|001 Basic Pay and DA|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|002 House Rent Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|003 Conveyance Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|004 Flexi Benefit Plan|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|006 Meal Card|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|007 Children Education Allowa|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|009 Employer NPS|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603600|010 Car Lease|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 76667.00  *  12 / 100
+27-03-2026 14:26:53 : 603603|003 Conveyance Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603603|005 Leave Travel Assistance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603603|006 Meal Card|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603603|007 Children Education Allowa|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603603|008 Children Hostel Allowance|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603603|009 Employer NPS|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 603603|010 Car Lease|Input:PayElement Not Found in Payments|Not found
+27-03-2026 14:26:53 : 20000.00  *  12 / 100

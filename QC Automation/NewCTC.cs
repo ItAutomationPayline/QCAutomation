@@ -1,59 +1,226 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
-using NCalc;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Windows.Media.Media3D;
+using Microsoft.Office.Interop.Excel;
+using NCalc;
 using OfficeOpenXml;
 using static OfficeOpenXml.ExcelErrorValue;
-using System.Text.RegularExpressions;
 
 namespace QC_Automation
 {
     public class NewCTC
     {
+        /// <summary>
+        /// Validates a single CTC row for a given employee against the master data.
+        /// Handles all formula types: amt(), fixedamount(), fixedfrequencyamount(), and digit constants.
+        /// </summary>
+        // <param name="empId">Employee HR ID</param>
+        // <param name="masterColumn">The master column name being validated</param>
+        // <param name="formula">The formula string from the config sheet</param>
+        // <param name="paymentData">Payment data dictionary for this employee set</param>
+        // <param name="locations">Location lookup dictionary</param>
+        private static void ValidateCTCRow(
+            string empId,
+            string masterColumn,
+            string formula,
+            Dictionary<string, Dictionary<string, (double amt, double freqAmt)>> paymentData,
+            Dictionary<string, string> locations)
+        {
+            double calculatedValue = 0;
+
+            //---------------------------------------
+            // CASE 1: amt() → NCALC
+            //---------------------------------------
+            if (formula.ToLower().Contains("amt("))
+            {
+                try
+                {
+                    string f = formula.Replace("amt(", "amount(");
+                    string converted = Master.ReplaceAmountPlaceholders(f, empId);
+                    Expression ex = new Expression(converted);
+                    ex.Parameters["previousmonthtotaldays"] = Program.previousmonthdays;
+                    ex.Parameters["currentmonthtotaldays"] = Program.currentmonthdays;
+
+                    if (converted.Contains("metrononmetro"))
+                    {
+                        var parts = Regex.Matches(converted, @"\[(.*?)\]")
+                            .Cast<Match>()
+                            .Select(m => m.Groups[1].Value)
+                            .ToList();
+
+                        if (parts.Count < 3)
+                            throw new Exception("Invalid expression format");
+
+                        var cities = parts[0].Split(',').Select(c => c.Trim().ToLower()).ToList();
+
+                        string emploc = "";
+                        if (locations.ContainsKey(empId) && locations[empId] != null)
+                            emploc = Program.ShrinkString(locations[empId]).ToLower();
+
+                        // Fallback to master location if not in joiner sheet
+                        if (emploc == "" && Program.CurrentEmployeeMaster[empId].ContainsKey("Location Description"))
+                            emploc = Program.ShrinkString(Program.CurrentEmployeeMaster[empId]["Location Description"]).ToLower();
+
+                        bool isMetro = cities.Any(city => emploc.Contains(city));
+                        string finalExpr = isMetro ? parts[1] : parts[2];
+                        ex = new Expression(finalExpr);
+                    }
+
+                    calculatedValue = Convert.ToDouble(ex.Evaluate());
+
+                    double masterValue = Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn]);
+                    if (Math.Abs(Math.Abs(masterValue) - Math.Abs(calculatedValue)) > 1)
+                    {
+                        Master.Differences.Add($"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}");
+                    }
+                }
+                catch
+                {
+                    Master.Differences.Add($"{empId}|{masterColumn}|amt() evaluation failed");
+                }
+            }
+
+            //---------------------------------------
+            // CASE 2: fixedamount(code)
+            //---------------------------------------
+            else if (formula.ToLower().Contains("fixedamount"))
+            {
+                string code = ExtractCode(formula);
+                calculatedValue = ResolvePaymentAmount(empId, code, paymentData, useFreq: false);
+
+                double masterValue = Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn]);
+                double threshold = masterColumn.ToLower() == "ctc" ? 12 : 1;
+
+                if (Math.Abs(Math.Abs(masterValue) - Math.Abs(calculatedValue)) > threshold)
+                {
+                    Master.Differences.Add($"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}");
+                }
+            }
+
+            //---------------------------------------
+            // CASE 3: fixedfrequencyamount(code)
+            //---------------------------------------
+            else if (formula.ToLower().Contains("fixedfrequencyamount"))
+            {
+                string code = ExtractCode(formula);
+                calculatedValue = ResolvePaymentAmount(empId, code, paymentData, useFreq: true);
+
+                double masterValue = Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn]);
+                double threshold = masterColumn.ToLower() == "ctc" ? 12 : 1;
+
+                if (Math.Abs(Math.Abs(masterValue) - Math.Abs(calculatedValue)) > threshold)
+                {
+                    Master.Differences.Add($"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}");
+                }
+            }
+
+            //---------------------------------------
+            // CASE 4: Constant digit value
+            //---------------------------------------
+            else if (formula.All(char.IsDigit))
+            {
+                if (!paymentData.ContainsKey(empId))
+                {
+                    Master.Differences.Add($"{empId}|Input:Employee Missing in Payments");
+                    return;
+                }
+
+                calculatedValue = Convert.ToDouble(formula);
+                double masterValue = Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn]);
+
+                if (Math.Abs(Math.Abs(masterValue) - Math.Abs(calculatedValue)) > 1)
+                {
+                    Master.Differences.Add($"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Resolves the amount for a given employee and pay code from paymentData.
+        /// Logs and treats missing employee/code as 0. Returns freqAmt or amt based on useFreq.
+        /// </summary>
+        private static double ResolvePaymentAmount(
+            string empId,
+            string code,
+            Dictionary<string, Dictionary<string, (double amt, double freqAmt)>> paymentData,
+            bool useFreq)
+        {
+            if (!paymentData.ContainsKey(empId))
+            {
+                Master.Differences.Add($"{empId}|{code}|Input:Employee Missing in Payments (treated as 0)");
+                Program.Log($"{empId}|{code}|Employee Missing in Payments → treated as 0");
+                return 0;
+            }
+
+            string match = paymentData[empId].Keys
+                .FirstOrDefault(x => Program.ShrinkString(x) == Program.ShrinkString(code));
+
+            if (match == null)
+            {
+                Program.Log($"{empId}|{code}|PayElement Missing → treated as 0");
+                return 0;
+            }
+
+            return useFreq ? paymentData[empId][match].freqAmt : paymentData[empId][match].amt;
+        }
+
+        /// <summary>
+        /// Normalises formula spacing for operators.
+        /// </summary>
+        private static string NormaliseFormula(string formula)
+        {
+            return formula
+                .Replace("+", " + ")
+                .Replace("-", " - ")
+                .Replace("*", " * ")
+                .Replace("/", " / ")
+                .Replace("||", " || ");
+        }
+
         public static void CompareNewCTCWithMaster(string filePath)
         {
             try
             {
-                //---------------------------------------
-                // CHECK SHEET EXISTS
-                //---------------------------------------
                 using (var p = new ExcelPackage(new FileInfo(Program.configFile)))
                 {
-                    var sheet = p.Workbook.Worksheets["CTC New"];
-                    if (sheet == null) return;
+                    ///---------------------------------------
+                    /// CHECK "CTC New" SHEET EXISTS
+                    ///---------------------------------------
 
-                    int lastRow = sheet.Dimension.End.Row;
 
-                    //---------------------------------------
-                    // LOAD PAYMENTS & DEDUCTIONS
-                    //---------------------------------------
+
                     using (var package = new ExcelPackage(new FileInfo(filePath)))
                     {
-                        var inputSheet = package.Workbook.Worksheets["Payments and Deductions"];
 
+
+
+                        var inputSheet = package.Workbook.Worksheets["Payments and Deductions"];
+                        var joinerSheet = package.Workbook.Worksheets["Joiner and Changes "];
                         int inputLastRow = inputSheet.Dimension.End.Row;
 
-                        int hridCol = Master.getColumnNumber(filePath, inputSheet.Name, "HR ID");
-                        int codeCol = Master.getColumnNumber(filePath, inputSheet.Name, "Pay Element Short Code");
-                        int amountCol = Master.getColumnNumber(filePath, inputSheet.Name, "Amount");
-                        int freqAmountCol = Master.getColumnNumber(filePath, inputSheet.Name, "Frequency Amount");
+                        int hridCol = Program.getColumnNumber(filePath, inputSheet.Name, "HR ID");
+                        int codeCol = Program.getColumnNumber(filePath, inputSheet.Name, "Pay Element Short Code");
+                        int amountCol = Program.getColumnNumber(filePath, inputSheet.Name, "Amount");
+                        int freqAmtCol = Program.getColumnNumber(filePath, inputSheet.Name, "Frequency Amount");
+                        int startDateCol = Program.getColumnNumber(filePath, inputSheet.Name, "Start Date");
 
                         //---------------------------------------
-                        // BUILD PAYMENT DATA
+                        // BUILD PAYMENT DATA (new joiners)
                         //---------------------------------------
-                        Dictionary<string, Dictionary<string, (double amt, double freqAmt)>> paymentData
-                            = new Dictionary<string, Dictionary<string, (double, double)>>();
+                        var paymentData = new Dictionary<string, Dictionary<string, (double amt, double freqAmt)>>();
 
                         for (int row = 2; row <= inputLastRow; row++)
                         {
                             string hrid = inputSheet.Cells[row, hridCol].Text.Trim().Replace(".0", "");
                             string code = inputSheet.Cells[row, codeCol].Text.Trim();
-
                             double amt = inputSheet.Cells[row, amountCol].GetValue<double>();
-                            double freqAmt = inputSheet.Cells[row, freqAmountCol].GetValue<double>();
+                            double freqAmt = inputSheet.Cells[row, freqAmtCol].GetValue<double>();
 
                             if (string.IsNullOrEmpty(hrid)) continue;
 
@@ -68,144 +235,138 @@ namespace QC_Automation
                         }
 
                         //---------------------------------------
-                        // LOOP NEW JOINERS
+                        // BUILD LOCATIONS DICTIONARY
                         //---------------------------------------
-                        foreach (var empId in Master.newjoiners)
+                        var locations = new Dictionary<string, string>();
+                        if (joinerSheet != null)
                         {
-                            //---------------------------------------
-                            // EMPLOYEE NOT FOUND IN MASTER
-                            //---------------------------------------
-                            if (!Program.CurrentEmployeeMaster.ContainsKey(empId))
+                            int jHridCol = Program.getColumnNumber(filePath, joinerSheet.Name, "HR ID");
+                            int locationCol = Program.getColumnNumber(filePath, joinerSheet.Name, " PT Location");
+                            int jcLastRow = joinerSheet.Dimension.End.Row;
+
+                            for (int row = 2; row <= jcLastRow; row++)
                             {
-                                Master.Differences.Add($"{empId}|ALL|Master:Employee Not Found");
-                                continue;
+                                string jHrid = joinerSheet.Cells[row, jHridCol].Text;
+                                if (!locations.ContainsKey(jHrid))
+                                    locations.Add(jHrid, joinerSheet.Cells[row, locationCol].Text);
                             }
-
-                            var gtnData = Program.CurrentEmployeeMaster[empId];
-
+                        }
+                        #region CTC New
+                        bool sheetExists = p.Workbook.Worksheets["CTC New"] != null;
+                        if (sheetExists)
+                        {
+                            var newSheet = p.Workbook.Worksheets["CTC New"];
+                            if (newSheet == null) return;
+                            int newLastRow = newSheet.Dimension.End.Row;
                             //---------------------------------------
-                            // LOOP CTC NEW ROWS
+                            // LOOP NEW JOINERS → CTC New sheet
                             //---------------------------------------
-                            for (int row = 2; row <= lastRow; row++)
+                            foreach (var empId in Master.newjoiners)
                             {
-                                string masterColumn = sheet.Cells[row, 1].Text.Trim();
-                                string formula = sheet.Cells[row, 2].Text.Trim();
-                                formula = formula.Replace("+"," + ");
-                                formula = formula.Replace("-"," - ");
-                                formula = formula.Replace("*"," * ");
-                                formula = formula.Replace("/"," / ");
-                                if (string.IsNullOrEmpty(masterColumn) || string.IsNullOrEmpty(formula))
+                                if (!Program.CurrentEmployeeMaster.ContainsKey(empId))
+                                {
+                                    Master.Differences.Add($"{empId}|ALL|Master:Employee Not Found");
                                     continue;
-
-                                double calculatedValue = 0;
-
-                                //---------------------------------------
-                                // CASE 1: amt() → NCALC
-                                //---------------------------------------
-                                if (formula.ToLower().Contains("amt("))
-                                {
-                                    try
-                                    {
-                                        string f = formula.Replace("amt(", "amount(");
-
-                                        string converted = Master.ReplaceAmountPlaceholders(f, empId);
-
-                                        Expression ex = new Expression(converted);
-
-                                        ex.Parameters["previousmonthtotaldays"] = Master.GetPreviousMonthTotalDays();
-                                        ex.Parameters["currentmonthtotaldays"] = Master.GetCurrentMonthTotalDays();
-
-                                        calculatedValue = Convert.ToDouble(ex.Evaluate());
-
-                                        if (Math.Abs(Math.Abs(Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn])) - Math.Abs(calculatedValue)) > 0)
-                                        {
-                                            string diff = $"{empId} | {masterColumn} | Master:{Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn])} | Input:{calculatedValue}";
-                                            Master.Differences.Add(diff);
-                                        }
-                                    }
-                                    catch
-                                    {
-                                        Master.Differences.Add($"{empId}|{masterColumn}|amt() evaluation failed");
-                                        continue;
-                                    }
                                 }
 
-                                //---------------------------------------
-                                // CASE 2: fixedamount(code)
-                                //---------------------------------------
-                                else if (formula.ToLower().Contains("fixedamount"))
+                                for (int row = 2; row <= newLastRow; row++)
                                 {
-                                    string code = ExtractCode(formula);
+                                    string masterColumn = newSheet.Cells[row, 1].Text.Trim();
+                                    string formula = NormaliseFormula(newSheet.Cells[row, 2].Text.Trim());
 
-                                    if (!paymentData.ContainsKey(empId))
-                                    {
-                                        Master.Differences.Add($"{empId}|{code}|Input:Employee Missing in Payments");
+                                    if (string.IsNullOrEmpty(masterColumn) ||
+                                        string.IsNullOrEmpty(formula) ||
+                                        Program.ShrinkString(masterColumn) == "")
                                         continue;
-                                    }
 
-                                    var match = paymentData[empId].Keys.FirstOrDefault(x =>
-                                        Master.ShrinkString(x) == Master.ShrinkString(code));
-
-                                    if (match == null)
-                                    {
-                                        Master.Differences.Add($"{empId}|{code}|Input:PayElement Not Found");
-                                        continue;
-                                    }
-
-                                    calculatedValue = paymentData[empId][match].amt;
-                                    if (Math.Abs(Math.Abs(Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn])) - Math.Abs(calculatedValue)) > 0)
-                                    {
-                                        string diff = $"{empId} | {masterColumn} | Master:{Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn])} | Input:{calculatedValue}";
-                                        Master.Differences.Add(diff);
-                                    }
-                                }
-
-                                //---------------------------------------
-                                // CASE 3: fixedfrequencyamount(code)
-                                //---------------------------------------
-                                else if (formula.ToLower().Contains("fixedfrequencyamount"))
-                                {
-                                    string code = ExtractCode(formula);
-
-                                    if (!paymentData.ContainsKey(empId))
-                                    {
-                                        Master.Differences.Add($"{empId}|Input:Employee Missing in Payments");
-                                        continue;
-                                    }
-
-                                    var match = paymentData[empId].Keys.FirstOrDefault(x =>
-                                        Master.ShrinkString(x) == Master.ShrinkString(code));
-
-                                    if (match == null)
-                                    {
-                                        Master.Differences.Add($"{empId}|{code}|Input:PayElement Not Found");
-                                        continue;
-                                    }
-
-                                    calculatedValue = paymentData[empId][match].freqAmt;
-                                    if (Math.Abs(Math.Abs(Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn])) - Math.Abs(calculatedValue)) > 0)
-                                    {
-                                        string diff = $"{empId} | {masterColumn} | Master:{Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn])} | Input:{calculatedValue}";
-                                        Master.Differences.Add(diff);
-                                    }
-
-                                }
-                                else if (formula.All(char.IsDigit))
-                                {
-                                    if (!paymentData.ContainsKey(empId))
-                                    {
-                                        Master.Differences.Add($"{empId}|Input:Employee Missing in Payments");
-                                        continue;
-                                    }
-                                    calculatedValue = Convert.ToDouble(formula);
-                                    if (Math.Abs(Math.Abs(Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn])) - Math.Abs(calculatedValue)) > 0)
-                                    {
-                                        string diff = $"{empId} | {masterColumn} | Master:{Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn])} | Input:{calculatedValue}";
-                                        Master.Differences.Add(diff);
-                                    }
+                                    ValidateCTCRow(empId, masterColumn, formula, paymentData, locations);
                                 }
                             }
                         }
+                        else
+                        {
+                            Master.Differences.Add($"{"Sheet missing"}|{"CTC New"}|As the sheet is missing in config file CTC checking of new joiners not processed.||");
+                        }
+                        #endregion
+
+                        #region Revision from 1st
+                        sheetExists = p.Workbook.Worksheets["CTC From 1st"] != null;
+                        //---------------------------------------
+                        // CHECK "CTC From 1st" SHEET EXISTS
+                        // — exit early if missing
+                        //---------------------------------------
+                        if (sheetExists)
+                        {
+                            var fromFirstSheet = p.Workbook.Worksheets["CTC From 1st"];
+
+                            int fromFirstLastRow = fromFirstSheet.Dimension.End.Row;
+
+                            var (extractedYear, extractedMonth) = Program.ExtractYearMonthFromFileName(filePath);
+                            DateTime firstOfMonth = new DateTime(extractedYear, extractedMonth, 1);
+
+                            var revisionEmployees = new HashSet<string>();
+                            var existingPaymentData = new Dictionary<string, Dictionary<string, (double amt, double freqAmt)>>();
+
+                            // Reset hridCol to inputSheet (was possibly overwritten for joinerSheet earlier)
+                            hridCol = Program.getColumnNumber(filePath, inputSheet.Name, "HR ID");
+
+                            for (int row = 2; row <= inputLastRow; row++)
+                            {
+                                string hrid = inputSheet.Cells[row, hridCol].Text.Trim().Replace(".0", "");
+                                string code = inputSheet.Cells[row, codeCol].Text;
+                                double amt = inputSheet.Cells[row, amountCol].GetValue<double>();
+                                double freqAmt = inputSheet.Cells[row, freqAmtCol].GetValue<double>();
+
+                                if (string.IsNullOrEmpty(hrid)) continue;
+                                if (Master.newjoiners.Contains(hrid)) continue; // already handled above
+
+                                string startDateText = inputSheet.Cells[row, startDateCol].Text.Trim();
+                                if (!DateTime.TryParseExact(startDateText,
+                                        "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                                        DateTimeStyles.None, out DateTime startDate))
+                                    continue;
+
+                                if (startDate.Date != firstOfMonth.Date) continue;
+
+                                revisionEmployees.Add(hrid);
+
+                                if (!existingPaymentData.ContainsKey(hrid))
+                                    existingPaymentData[hrid] = new Dictionary<string, (double, double)>();
+
+                                // For revision employees we keep the latest value (no accumulation)
+                                existingPaymentData[hrid][code] = (amt, freqAmt);
+                            }
+
+                            //---------------------------------------
+                            // LOOP REVISION EMPLOYEES → CTC From 1st sheet
+                            //---------------------------------------
+                            foreach (var empId in revisionEmployees)
+                            {
+                                if (!Program.CurrentEmployeeMaster.ContainsKey(empId))
+                                {
+                                    Master.Differences.Add($"{empId}|ALL|Master:Employee Not Found");
+                                    continue;
+                                }
+
+                                for (int row = 2; row <= fromFirstLastRow; row++)
+                                {
+                                    string masterColumn = fromFirstSheet.Cells[row, 1].Text.Trim();
+                                    string formula = NormaliseFormula(fromFirstSheet.Cells[row, 2].Text.Trim());
+
+                                    if (string.IsNullOrEmpty(masterColumn) ||
+                                        string.IsNullOrEmpty(formula) ||
+                                        Program.ShrinkString(masterColumn) == "")
+                                        continue;
+
+                                    ValidateCTCRow(empId, masterColumn, formula, existingPaymentData, locations);
+                                }
+                            }
+                        }
+                        else 
+                        {
+                            Master.Differences.Add($"{"Sheet missing"}|{"CTC From 1st"}|As the sheet is missing in config file |revision CTC checking from 1st of input month not processed.|");
+                        }
+                        #endregion
                     }
                 }
 
@@ -213,9 +374,10 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Master.Log("CTC Compare Error : " + ex.Message);
+                Program.Log("CTC Compare Error : " + ex.Message);
             }
         }
+
         public static string ExtractCode(string formula)
         {
             int start = formula.IndexOf("(") + 1;

@@ -1,0 +1,795 @@
+14-04-2026 15:33:23 : 2340249.00  /  12  /  30.5  *  value
+14-04-2026 15:33:23 : 1803575.00  /  12  /  30.5  *  value
+14-04-2026 15:33:23 : 3436125.00  /  12  /  30.5  *  value
+14-04-2026 15:33:23 : 2430000.00  /  12  /  30.5  *  value
+14-04-2026 15:33:23 : 3870000.00  /  12  /  30.5  *  value
+14-04-2026 15:33:23 : 6480000.00  /  12  /  previousmonthtotaldays  /  8  *  2  *  value
+14-04-2026 15:33:24 : ((1305000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1305000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1305000.00 / 12)  -  54375.00 -  27188.00
+14-04-2026 15:33:24 : ((5214000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((5214000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (5214000.00 / 12)  -  217250.00 -  108625.00
+14-04-2026 15:33:24 : ((3240000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((3240000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (3240000.00 / 12)  -  135000.00 -  67500.00
+14-04-2026 15:33:24 : ((20000000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((20000000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (20000000.00 / 12)  -  833333.00 -  416667.00
+14-04-2026 15:33:24 : ((1520000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1520000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1520000.00 / 12)  -  63333.00 -  31667.00
+14-04-2026 15:33:24 : ((2775000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((2775000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (2775000.00 / 12)  -  115625.00 -  57813.00
+14-04-2026 15:33:24 : ((3330000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((3330000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (3330000.00 / 12)  -  138750.00 -  69375.00
+14-04-2026 15:33:24 : ((4575000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((4575000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (4575000.00 / 12)  -  190625.00 -  95313.00
+14-04-2026 15:33:24 : ((1795500.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1795500.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1795500.00 / 12)  -  74813.00 -  37407.00
+14-04-2026 15:33:24 : ((2160000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((2160000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (2160000.00 / 12)  -  90000.00 -  45000.00
+14-04-2026 15:33:24 : ((1890000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1890000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1890000.00 / 12)  -  78750.00 -  39375.00
+14-04-2026 15:33:24 : ((2502000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((2502000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (2502000.00 / 12)  -  104250.00 -  52125.00
+14-04-2026 15:33:24 : ((1120000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1120000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1120000.00 / 12)  -  46667.00 -  23334.00
+14-04-2026 15:33:24 : ((2250000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((2250000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (2250000.00 / 12)  -  93750.00 -  46875.00
+14-04-2026 15:33:24 : ((1440000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1440000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1440000.00 / 12)  -  60000.00 -  30000.00
+14-04-2026 15:33:24 : ((1440000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1440000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1440000.00 / 12)  -  60000.00 -  30000.00
+14-04-2026 15:33:24 : ((1530000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1530000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1530000.00 / 12)  -  63750.00 -  31875.00
+14-04-2026 15:33:24 : ((1280000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1280000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1280000.00 / 12)  -  53333.00 -  26667.00
+14-04-2026 15:33:24 : ((2300000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((2300000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (2300000.00 / 12)  -  95833.00 -  47917.00
+14-04-2026 15:33:24 : ((1890000.00 / 12) *  0.5)
+14-04-2026 15:33:24 : ((1890000.00 / 12) *  0.25)
+14-04-2026 15:33:24 : (1890000.00 / 12)  -  78750.00 -  39375.00
+14-04-2026 15:38:36 : 2340249.00  /  12  /  30.5  *  value
+14-04-2026 15:38:36 : 1803575.00  /  12  /  30.5  *  value
+14-04-2026 15:38:36 : 3436125.00  /  12  /  30.5  *  value
+14-04-2026 15:38:36 : 2430000.00  /  12  /  30.5  *  value
+14-04-2026 15:38:36 : 3870000.00  /  12  /  30.5  *  value
+14-04-2026 15:38:36 : ((((6480000.00  /  12)  /  previousmonthtotaldays)  /  8)  *  2)  *  value
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:36 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:38:37 : ((1305000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1305000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1305000.00 / 12)  -  54375.00 -  27188.00
+14-04-2026 15:38:37 : ((5214000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((5214000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (5214000.00 / 12)  -  217250.00 -  108625.00
+14-04-2026 15:38:37 : ((3240000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((3240000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (3240000.00 / 12)  -  135000.00 -  67500.00
+14-04-2026 15:38:37 : ((20000000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((20000000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (20000000.00 / 12)  -  833333.00 -  416667.00
+14-04-2026 15:38:37 : ((1520000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1520000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1520000.00 / 12)  -  63333.00 -  31667.00
+14-04-2026 15:38:37 : ((2775000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((2775000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (2775000.00 / 12)  -  115625.00 -  57813.00
+14-04-2026 15:38:37 : ((3330000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((3330000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (3330000.00 / 12)  -  138750.00 -  69375.00
+14-04-2026 15:38:37 : ((4575000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((4575000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (4575000.00 / 12)  -  190625.00 -  95313.00
+14-04-2026 15:38:37 : ((1795500.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1795500.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1795500.00 / 12)  -  74813.00 -  37407.00
+14-04-2026 15:38:37 : ((2160000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((2160000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (2160000.00 / 12)  -  90000.00 -  45000.00
+14-04-2026 15:38:37 : ((1890000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1890000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1890000.00 / 12)  -  78750.00 -  39375.00
+14-04-2026 15:38:37 : ((2502000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((2502000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (2502000.00 / 12)  -  104250.00 -  52125.00
+14-04-2026 15:38:37 : ((1120000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1120000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1120000.00 / 12)  -  46667.00 -  23334.00
+14-04-2026 15:38:37 : ((2250000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((2250000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (2250000.00 / 12)  -  93750.00 -  46875.00
+14-04-2026 15:38:37 : ((1440000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1440000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1440000.00 / 12)  -  60000.00 -  30000.00
+14-04-2026 15:38:37 : ((1440000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1440000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1440000.00 / 12)  -  60000.00 -  30000.00
+14-04-2026 15:38:37 : ((1530000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1530000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1530000.00 / 12)  -  63750.00 -  31875.00
+14-04-2026 15:38:37 : ((1280000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1280000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1280000.00 / 12)  -  53333.00 -  26667.00
+14-04-2026 15:38:37 : ((2300000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((2300000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (2300000.00 / 12)  -  95833.00 -  47917.00
+14-04-2026 15:38:37 : ((1890000.00 / 12) *  0.5)
+14-04-2026 15:38:37 : ((1890000.00 / 12) *  0.25)
+14-04-2026 15:38:37 : (1890000.00 / 12)  -  78750.00 -  39375.00
+14-04-2026 15:40:30 : 2340249.00  /  12  /  30.5  *  value
+14-04-2026 15:40:31 : 1803575.00  /  12  /  30.5  *  value
+14-04-2026 15:40:31 : 3436125.00  /  12  /  30.5  *  value
+14-04-2026 15:40:31 : 2430000.00  /  12  /  30.5  *  value
+14-04-2026 15:40:31 : 3870000.00  /  12  /  30.5  *  value
+14-04-2026 15:40:31 : 6480000.00  /  12   /  previousmonthtotaldays   /  8   *  2   *  value
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:31 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:40:32 : ((1305000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1305000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1305000.00 / 12)  -  54375.00 -  27188.00
+14-04-2026 15:40:32 : ((5214000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((5214000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (5214000.00 / 12)  -  217250.00 -  108625.00
+14-04-2026 15:40:32 : ((3240000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((3240000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (3240000.00 / 12)  -  135000.00 -  67500.00
+14-04-2026 15:40:32 : ((20000000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((20000000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (20000000.00 / 12)  -  833333.00 -  416667.00
+14-04-2026 15:40:32 : ((1520000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1520000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1520000.00 / 12)  -  63333.00 -  31667.00
+14-04-2026 15:40:32 : ((2775000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((2775000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (2775000.00 / 12)  -  115625.00 -  57813.00
+14-04-2026 15:40:32 : ((3330000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((3330000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (3330000.00 / 12)  -  138750.00 -  69375.00
+14-04-2026 15:40:32 : ((4575000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((4575000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (4575000.00 / 12)  -  190625.00 -  95313.00
+14-04-2026 15:40:32 : ((1795500.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1795500.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1795500.00 / 12)  -  74813.00 -  37407.00
+14-04-2026 15:40:32 : ((2160000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((2160000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (2160000.00 / 12)  -  90000.00 -  45000.00
+14-04-2026 15:40:32 : ((1890000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1890000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1890000.00 / 12)  -  78750.00 -  39375.00
+14-04-2026 15:40:32 : ((2502000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((2502000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (2502000.00 / 12)  -  104250.00 -  52125.00
+14-04-2026 15:40:32 : ((1120000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1120000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1120000.00 / 12)  -  46667.00 -  23334.00
+14-04-2026 15:40:32 : ((2250000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((2250000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (2250000.00 / 12)  -  93750.00 -  46875.00
+14-04-2026 15:40:32 : ((1440000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1440000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1440000.00 / 12)  -  60000.00 -  30000.00
+14-04-2026 15:40:32 : ((1440000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1440000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1440000.00 / 12)  -  60000.00 -  30000.00
+14-04-2026 15:40:32 : ((1530000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1530000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1530000.00 / 12)  -  63750.00 -  31875.00
+14-04-2026 15:40:32 : ((1280000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1280000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1280000.00 / 12)  -  53333.00 -  26667.00
+14-04-2026 15:40:32 : ((2300000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((2300000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (2300000.00 / 12)  -  95833.00 -  47917.00
+14-04-2026 15:40:32 : ((1890000.00 / 12) *  0.5)
+14-04-2026 15:40:32 : ((1890000.00 / 12) *  0.25)
+14-04-2026 15:40:32 : (1890000.00 / 12)  -  78750.00 -  39375.00
+14-04-2026 15:46:07 : 2340249.00  /  12  /  30.5  *  value
+14-04-2026 15:46:07 : 1803575.00  /  12  /  30.5  *  value
+14-04-2026 15:46:07 : 3436125.00  /  12  /  30.5  *  value
+14-04-2026 15:46:07 : 2430000.00  /  12  /  30.5  *  value
+14-04-2026 15:46:07 : 3870000.00  /  12  /  30.5  *  value
+14-04-2026 15:46:07 : 6480000.00   /  previousmonthtotaldays   /  8   *  2   *  value
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:07 : Column renamed: COMPANY BONUS → 070 Company Bonus
+14-04-2026 15:46:08 : ((1305000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1305000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1305000.00 / 12)  -  54375.00 -  27188.00
+14-04-2026 15:46:08 : ((5214000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((5214000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (5214000.00 / 12)  -  217250.00 -  108625.00
+14-04-2026 15:46:08 : ((3240000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((3240000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (3240000.00 / 12)  -  135000.00 -  67500.00
+14-04-2026 15:46:08 : ((20000000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((20000000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (20000000.00 / 12)  -  833333.00 -  416667.00
+14-04-2026 15:46:08 : ((1520000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1520000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1520000.00 / 12)  -  63333.00 -  31667.00
+14-04-2026 15:46:08 : ((2775000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((2775000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (2775000.00 / 12)  -  115625.00 -  57813.00
+14-04-2026 15:46:08 : ((3330000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((3330000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (3330000.00 / 12)  -  138750.00 -  69375.00
+14-04-2026 15:46:08 : ((4575000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((4575000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (4575000.00 / 12)  -  190625.00 -  95313.00
+14-04-2026 15:46:08 : ((1795500.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1795500.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1795500.00 / 12)  -  74813.00 -  37407.00
+14-04-2026 15:46:08 : ((2160000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((2160000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (2160000.00 / 12)  -  90000.00 -  45000.00
+14-04-2026 15:46:08 : ((1890000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1890000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1890000.00 / 12)  -  78750.00 -  39375.00
+14-04-2026 15:46:08 : ((2502000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((2502000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (2502000.00 / 12)  -  104250.00 -  52125.00
+14-04-2026 15:46:08 : ((1120000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1120000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1120000.00 / 12)  -  46667.00 -  23334.00
+14-04-2026 15:46:08 : ((2250000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((2250000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (2250000.00 / 12)  -  93750.00 -  46875.00
+14-04-2026 15:46:08 : ((1440000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1440000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1440000.00 / 12)  -  60000.00 -  30000.00
+14-04-2026 15:46:08 : ((1440000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1440000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1440000.00 / 12)  -  60000.00 -  30000.00
+14-04-2026 15:46:08 : ((1530000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1530000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1530000.00 / 12)  -  63750.00 -  31875.00
+14-04-2026 15:46:08 : ((1280000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1280000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1280000.00 / 12)  -  53333.00 -  26667.00
+14-04-2026 15:46:08 : ((2300000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((2300000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (2300000.00 / 12)  -  95833.00 -  47917.00
+14-04-2026 15:46:08 : ((1890000.00 / 12) *  0.5)
+14-04-2026 15:46:08 : ((1890000.00 / 12) *  0.25)
+14-04-2026 15:46:08 : (1890000.00 / 12)  -  78750.00 -  39375.00

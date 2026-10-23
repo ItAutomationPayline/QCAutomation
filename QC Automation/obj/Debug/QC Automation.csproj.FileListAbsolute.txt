@@ -22,3 +22,4 @@ D:\QC Automation\QC Automation\obj\Debug\QC Autom.8E4188F0.Up2Date
 D:\QC Automation\QC Automation\obj\Debug\QC Automation.exe
 D:\QC Automation\QC Automation\obj\Debug\QC Automation.pdb
 D:\QC Automation\QC Automation\bin\Debug\NCalc.dll
+D:\QC Automation\QC Automation\obj\Debug\QC Automation.exe.config

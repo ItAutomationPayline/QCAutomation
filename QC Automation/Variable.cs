@@ -19,9 +19,9 @@ namespace QC_Automation
 
                     int lastRow = sheet.Dimension.End.Row;
 
-                    int hridCol = Master.getColumnNumber(filePath, sheet.Name, "HR ID");
-                    int elementCol = Master.getColumnNumber(filePath, sheet.Name, "Pay Element Short Code");
-                    int amountCol = Master.getColumnNumber(filePath, sheet.Name, "Amount");
+                    int hridCol = Program.getColumnNumber(filePath, sheet.Name, "HR ID");
+                    int elementCol = Program.getColumnNumber(filePath, sheet.Name, "Pay Element Short Code");
+                    int amountCol = Program.getColumnNumber(filePath, sheet.Name, "Amount");
 
                     Dictionary<string, Dictionary<string, double>> variableData =
                         new Dictionary<string, Dictionary<string, double>>();
@@ -77,7 +77,7 @@ namespace QC_Automation
                                 if (!string.IsNullOrEmpty(col))
                                 {
                                     unitFormulas[
-                                        Master.ShrinkString(col)
+                                        Program.ShrinkString(col)
                                     ] = formula;
                                 }
                             }
@@ -90,7 +90,7 @@ namespace QC_Automation
                             {
                                 foreach (var element in variableData[emp].Keys.ToList())
                                 {
-                                    string key = Master.ShrinkString(element);
+                                    string key = Program.ShrinkString(element);
 
                                     if (!unitFormulas.ContainsKey(key))
                                         continue;
@@ -119,9 +119,9 @@ namespace QC_Automation
                                         ex.Parameters["unit"] =
                                             variableData[emp][element];
                                         ex.Parameters["previousmonthtotaldays"] =
-                                            Master.GetPreviousMonthTotalDays();
+                                            Program.previousmonthdays;
                                         ex.Parameters["currentmonthtotaldays"] =
-                                           Master.GetCurrentMonthTotalDays();
+                                           Program.currentmonthdays;
 
                                         double calculated =
                                             Convert.ToDouble(ex.Evaluate());
@@ -130,7 +130,7 @@ namespace QC_Automation
                                     }
                                     catch
                                     {
-                                        Master.Log(
+                                        Program.Log(
                                             $"Units calculation failed : {emp} {element}"
                                         );
                                     }
@@ -170,7 +170,7 @@ namespace QC_Automation
 
                                     if (!string.IsNullOrEmpty(inputCol) && !string.IsNullOrEmpty(gtnCol))
                                     {
-                                        columnMapping[Master.ShrinkString(inputCol)] = gtnCol;
+                                        columnMapping[Program.ShrinkString(inputCol)] = gtnCol;
                                     }
                                 }
                             }
@@ -188,7 +188,7 @@ namespace QC_Automation
                         foreach (var element in variableData[emp])
                         {
                             string originalKey = element.Key;
-                            string normalizedKey = Master.ShrinkString(originalKey);
+                            string normalizedKey = Program.ShrinkString(originalKey);
 
                             string finalKey = originalKey;
 
@@ -196,7 +196,7 @@ namespace QC_Automation
                             {
                                 finalKey = columnMapping[normalizedKey];
 
-                                Master.Log($"Column renamed: {originalKey} → {finalKey}");
+                                Program.Log($"Column renamed: {originalKey} → {finalKey}");
                             }
 
                             // HANDLE DUPLICATES AFTER RENAMING
@@ -244,8 +244,8 @@ namespace QC_Automation
 
                             foreach (var gtnColumn in Master.CurrentGTNData[empId].Keys)
                             {
-                                if (Master.ShrinkString(gtnColumn) ==
-                                    Master.ShrinkString(payElement))
+                                if (Program.ShrinkString(gtnColumn) ==
+                                    Program.ShrinkString(payElement))
                                 {
                                     matchedColumn = gtnColumn;
                                     break;
@@ -302,7 +302,7 @@ namespace QC_Automation
 
                             // ✅ Only check elements present in TotalVariableElements
                             bool isRelevant = TotalVariableElements.Any(e =>
-                                Master.ShrinkString(e) == Master.ShrinkString(gtnColumn)
+                                Program.ShrinkString(e) == Program.ShrinkString(gtnColumn)
                             );
 
                             if (!isRelevant)
@@ -334,7 +334,7 @@ namespace QC_Automation
                             var inputElements = variableData[empId];
 
                             bool elementExists = inputElements.Keys.Any(e =>
-                                Master.ShrinkString(e) == Master.ShrinkString(gtnColumn)
+                                Program.ShrinkString(e) == Program.ShrinkString(gtnColumn)
                             );
 
                             if (!elementExists)
@@ -350,7 +350,7 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Master.Log("Variable Error : " + ex.Message);
+                Program.Log("Variable Error : " + ex.Message);
             }
         }
     }

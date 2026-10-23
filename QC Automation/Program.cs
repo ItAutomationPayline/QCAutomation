@@ -21,6 +21,8 @@ namespace QC_Automation
         public static string configFile;
         public static string runFolder;
         public static string clientName;
+        public static int previousmonthdays;
+        public static int currentmonthdays;
         public static void DeleteColumnFromBothMasters()
         {
             string prevempmaster = Directory.GetFiles(inputFolder, "*.xlsx")
@@ -31,7 +33,7 @@ namespace QC_Automation
             {
                 var worksheet = package.Workbook.Worksheets[0];
                 // Column AF is column 32 (A=1, B=2, ..., AF=32)
-                if (worksheet.Cells[1,32].Text == "BankName") 
+                if (worksheet.Cells[1,32].Text == "BankName")
                 {
                     worksheet.DeleteColumn(32);
                     // Save the changes
@@ -129,6 +131,8 @@ namespace QC_Automation
                 //-----------------------------------
                 // COMPARE
                 //-----------------------------------
+                previousmonthdays = GetPreviousMonthTotalDays();
+                currentmonthdays = GetCurrentMonthTotalDays();
                 Master.CompareInputWithMasterColumns("BirthDate", "Joiner and Changes", "Date of Birth");
                 Master.CompareInputWithMasterColumns("MaritalStatus", "Joiner and Changes", "Marital Status");
                 Master.CompareInputWithMasterColumns("Pension Scheme", "Joiner and Changes", "Employee Pension Scheme");
@@ -150,10 +154,12 @@ namespace QC_Automation
                         Master.CompareInputWithMasterColumns("IFSC", "Beneficiaries Data", "Sort Code");
                         Master.CompareInputWithMasterColumns("AccountNo", "Beneficiaries Data", "Account Number");
                     }
+                    
                     sheetExists = p.Workbook.Worksheets["Leavers Data"] != null;
                     if (sheetExists)
                     {
                         Master.CompareInputWithMasterColumns("ResignedDate", "Leavers Data", "Payroll End Date");
+                        Master.CompareInputWithMasterColumns("InActiveFrom", "Leavers Data", "Payroll End Date");
                     }
                     sheetExists = p.Workbook.Worksheets["Payments and Deductions"] != null;
                     if (sheetExists)
@@ -176,7 +182,7 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Master.Log("Main Error : " + ex.Message);
+                Log("Main Error : " + ex.Message);
             }
         }
 
@@ -340,6 +346,112 @@ namespace QC_Automation
             ).Month;
 
             return (year, month);
+        }
+        //-----------------------------------------
+        // UTILITIES
+        //-----------------------------------------
+
+        public static string ShrinkString(string input)
+        {
+            if (input == null) return "";
+
+            return input.ToLower().Trim().Replace(" ", "");
+        }
+        public static int getSheetNumber(string filepath, string worksheetname)
+        {
+            try
+            {
+                worksheetname = ShrinkString(worksheetname);
+
+                using (var package = new ExcelPackage(new FileInfo(filepath)))
+                {
+                    int worksheetCount = package.Workbook.Worksheets.Count;
+
+                    for (int i = 0; i < worksheetCount; i++)
+                    {
+                        string temp = ShrinkString(package.Workbook.Worksheets[i].Name);
+
+                        if (temp.Equals(worksheetname))
+                            return i;
+                    }
+
+                    Log(worksheetname + " sheet was not found in " + Path.GetFileName(filepath));
+                    return 0;
+                }
+            }
+            catch (Exception e)
+            {
+                Log("getSheetNumber Error : " + e.Message);
+                throw;
+            }
+        }
+        public static int getColumnNumber(string filepath, string sheetName, string columnName)
+        {
+
+            columnName = ShrinkString(columnName);
+
+            using (var package = new ExcelPackage(new FileInfo(filepath)))
+            {
+                var sheet = package.Workbook.Worksheets[getSheetNumber(filepath, sheetName)];
+
+                int rows = sheet.Dimension.End.Row;
+                int cols = sheet.Dimension.End.Column;
+
+                for (int r = 1; r <= rows; r++)
+                {
+                    for (int c = 1; c <= cols; c++)
+                    {
+                        string sheettext = sheet.Cells[r, c].Text.Replace("Partner Pay Element Short Code", "Pay Element Short Code");
+
+                        if (ShrinkString(sheettext) == columnName)
+                            return c;
+                    }
+                }
+            }
+
+            return -1;
+        }
+
+        //-----------------------------------------
+        // LOG
+        //-----------------------------------------
+
+        public static void Log(string message)
+        {
+            try
+            {
+                string logFile = Path.Combine(Program.runFolder,
+                    DateTime.Now.ToString("dd_MM_yyyy") + "_QA.log");
+
+                File.AppendAllText(logFile,
+                    $"{DateTime.Now} : {message}{Environment.NewLine}");
+            }
+            catch
+            {
+                Console.WriteLine("Logging failed.");
+            }
+        }
+        public static int GetCurrentMonthTotalDays()
+        {
+            var (year, month) = Program.ExtractYearMonthFromFileName(Path.GetFileName(Program.payrollInputFile));
+            //Program.currentmonthdays = DateTime.DaysInMonth(year, month);
+            return DateTime.DaysInMonth(year, month);
+        }
+        public static int GetPreviousMonthTotalDays()
+        {
+            var (year, month) = Program.ExtractYearMonthFromFileName(Path.GetFileName(Program.payrollInputFile));
+
+            if (month == 1)
+            {
+                month = 12;
+                year -= 1;
+            }
+            else
+            {
+                month -= 1;
+            }
+            //Program.previousmonthdays=DateTime.DaysInMonth(year, month);
+            return DateTime.DaysInMonth(year, month);
         }
     }
 }
