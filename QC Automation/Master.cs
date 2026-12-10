@@ -16,9 +16,67 @@ namespace QC_Automation
 
         public static List<string> Differences = new List<string>();
 
+        public class ComparisonAnnotation
+        {
+            public string SheetName { get; set; }
+            public string InputColumnName { get; set; }
+            public string MasterColumnName { get; set; }
+            public int InputColumn { get; set; }
+            public int InputRow { get; set; }
+            public string MasterValue { get; set; }
+            public bool IsMatch { get; set; }
+        }
+
+        public static List<ComparisonAnnotation> ComparisonAnnotations = new List<ComparisonAnnotation>();
+
+        // Header of column A in the current master (the employee id column).
+        public static string MasterIdHeader = "";
+        private static readonly string[] EmployeeIdHeaders =
+        {
+            "hrid", "employeenumber", "employeeid", "empid", "employeeno", "empno",
+            "employeecode", "empcode", "hrno", "personnelnumber"
+        };
+        private static readonly HashSet<string> loggedIdColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        // Finds the employee-id column by header name (master's id header first, then common
+        // names). Falls back to column B, which the old code assumed for every sheet.
+        public static int FindEmployeeIdColumn(ExcelWorksheet sheet)
+        {
+            int lastCol = sheet.Dimension.End.Column;
+            var wanted = new List<string>();
+            if (!string.IsNullOrWhiteSpace(MasterIdHeader))
+                wanted.Add(Program.ShrinkString(MasterIdHeader));
+            wanted.AddRange(EmployeeIdHeaders);
+
+            int found = -1;
+            foreach (string name in wanted)
+            {
+                for (int c = 1; c <= lastCol; c++)
+                {
+                    if (Program.ShrinkString(sheet.Cells[1, c].Text) == name)
+                    {
+                        found = c;
+                        break;
+                    }
+                }
+                if (found > 0)
+                    break;
+            }
+
+            bool usedFallback = found < 1;
+            if (usedFallback)
+                found = 2;
+
+            if (loggedIdColumns.Add(sheet.Name))
+                Program.Log("Sheet '" + sheet.Name + "': employee id read from column " + found +
+                            " ('" + sheet.Cells[1, found].Text + "')" +
+                            (usedFallback ? " - no known id header found, defaulted to column B." : "."));
+            return found;
+        }
+
         public static Dictionary<string, Dictionary<string, string>> MasterData
             = new Dictionary<string, Dictionary<string, string>>();
-        public static HashSet<string> newjoiners=new HashSet<string>();
+        public static HashSet<string> newjoiners = new HashSet<string>();
         public static Dictionary<string, Dictionary<string, string>> CurrentGTNData
             = new Dictionary<string, Dictionary<string, string>>();
         // Column → (EmpId → NewValue)
@@ -69,16 +127,13 @@ namespace QC_Automation
         //-----------------------------------------
         // GENERATE NEW MASTER
         //-----------------------------------------
-        
+
         public static void GenerateNewMaster()
         {
             try
             {
-                string prevMaster = Directory.GetFiles(sourceFolder, "*.xlsx")
-                    .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("previous")).FirstOrDefault();
-
-                string currMaster = Directory.GetFiles(sourceFolder, "*.xlsx")
-                    .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("current")).FirstOrDefault();
+                string prevMaster = Program.previousMasterFile;
+                string currMaster = Program.currentMasterFile;
 
                 string outputMaster = Path.Combine(Program.runFolder, "New_Master.xlsx");
 
@@ -104,7 +159,7 @@ namespace QC_Automation
 
                     for (int r = 2; r <= prevRows; r++)
                     {
-                        string empId = prevSheet.Cells[r, 1].Text.Trim().Replace(".0", "");
+                        string empId = Program.NormalizeId(prevSheet.Cells[r, 1].Text);
 
                         if (string.IsNullOrEmpty(empId))
                             continue;
@@ -130,7 +185,7 @@ namespace QC_Automation
 
                     for (int r = 2; r <= currRows; r++)
                     {
-                        string empId = currSheet.Cells[r, 1].Text.Trim().Replace(".0", "");
+                        string empId = Program.NormalizeId(currSheet.Cells[r, 1].Text);
 
                         if (string.IsNullOrEmpty(empId))
                             continue;
@@ -185,13 +240,13 @@ namespace QC_Automation
 
                     for (int r = 2; r <= prevRows; r++)
                     {
-                        string empId = prevSheet.Cells[r, 1].Text.Trim().Replace(".0", "");
+                        string empId = Program.NormalizeId(prevSheet.Cells[r, 1].Text);
 
                         bool existsInCurrent = false;
 
                         for (int cr = 2; cr <= currRows; cr++)
                         {
-                            if (currSheet.Cells[cr, 1].Text.Trim().Replace(".0", "") == empId)
+                            if (Program.NormalizeId(currSheet.Cells[cr, 1].Text) == empId)
                             {
                                 existsInCurrent = true;
                                 break;
@@ -227,6 +282,7 @@ namespace QC_Automation
             catch (Exception ex)
             {
                 Program.Log("GenerateNewMaster Error : " + ex.Message);
+                throw;
             }
         }
 
@@ -246,10 +302,14 @@ namespace QC_Automation
 
                     int rows = sheet.Dimension.End.Row;
                     int cols = sheet.Dimension.End.Column;
+                    MasterIdHeader = sheet.Cells[1, 1].Text.Trim();
 
                     for (int r = 2; r <= rows; r++)
                     {
-                        string empId = sheet.Cells[r, 1].Text.Trim();
+                        string empId = Program.NormalizeId(sheet.Cells[r, 1].Text);
+
+                        if (string.IsNullOrEmpty(empId))
+                            continue;
 
                         if (!MasterData.ContainsKey(empId))
                             MasterData[empId] = new Dictionary<string, string>();
@@ -269,6 +329,7 @@ namespace QC_Automation
             catch (Exception ex)
             {
                 Program.Log("LoadMasterData Error : " + ex.Message);
+                throw;
             }
         }
 
@@ -281,9 +342,7 @@ namespace QC_Automation
             try
             {
                 //string gtnFile = Directory.GetFiles(sourceFolder, "*gtn*.xlsx").First();
-                string gtnFile = Directory.GetFiles(sourceFolder, "*.xlsx")
-                   .Where(f => f.ToLower().Contains("gtn") && f.ToLower().Contains("gtn")).FirstOrDefault();
-                using (var package = new ExcelPackage(new FileInfo(gtnFile)))
+                using (var package = new ExcelPackage(new FileInfo(Program.gtnFile)))
                 {
                     var sheet = package.Workbook.Worksheets[0];
 
@@ -319,63 +378,120 @@ namespace QC_Automation
         // COMPARE
         //-----------------------------------------
 
-        public static void CompareInputWithMasterColumns(string masterColumnName, string inputSheetName, string inputColumnName)
+        public static void CompareInputWithMasterColumns(string masterColumnName, string inputSheetName, string inputColumnName, bool isMandatory = false)
         {
             try
             {
-                string inputFile = Directory.GetFiles(sourceFolder, "*Payroll_Data*.xlsx")
-                    .OrderByDescending(f => new FileInfo(f).CreationTime)
-                    .First();
+                string inputFile = Program.payrollInputFile;
+                if (string.IsNullOrWhiteSpace(inputFile) || !File.Exists(inputFile))
+                {
+                    Program.Log("Column comparison skipped: payroll input file is not set or does not exist.");
+                    return;
+                }
+
                 Dictionary<string, string> inputTracker = new Dictionary<string, string>();
                 using (var inputPackage = new ExcelPackage(new FileInfo(inputFile)))
                 {
-                    var inputSheet = inputPackage.Workbook.Worksheets[Program.getSheetNumber(inputFile, inputSheetName)];
+                    var inputSheet = inputPackage.Workbook.Worksheets
+                        .FirstOrDefault(sheet => Program.ShrinkString(sheet.Name) == Program.ShrinkString(inputSheetName));
+                    if (inputSheet == null || inputSheet.Dimension == null)
+                    {
+                        Program.Log("Column comparison skipped: input sheet '" + inputSheetName + "' is missing or empty in " + Path.GetFileName(inputFile) + ".");
+                        return;
+                    }
 
-                    int inputCol = Program.getColumnNumber(inputFile, inputSheetName, inputColumnName);
+                    // Configured input fields are worksheet headers. Searching the whole sheet
+                    // can accidentally match a data value and return an unrelated column.
+                    var matchingColumns = Enumerable.Range(1, inputSheet.Dimension.End.Column)
+                        .Where(column => Program.ShrinkString(inputSheet.Cells[1, column].Text) == Program.ShrinkString(inputColumnName))
+                        .ToList();
+                    if (matchingColumns.Count > 1)
+                        throw new InvalidDataException("Input header '" + inputColumnName + "' occurs more than once on sheet '" + inputSheetName + "'.");
+                    int inputCol = matchingColumns.Count == 1 ? matchingColumns[0] : -1;
+                    if (inputCol < 1 || inputCol > inputSheet.Dimension.End.Column)
+                    {
+                        Program.Log("Column comparison skipped: input column '" + inputColumnName + "' was not found on sheet '" + inputSheetName + "'.");
+                        return;
+                    }
+
                     int lastRow = inputSheet.Dimension.End.Row;
+                    int idCol = FindEmployeeIdColumn(inputSheet);
 
                     for (int r = 2; r <= lastRow; r++)
                     {
-                        string empId = inputSheet.Cells[r, 2].Text.Trim();
+                        string empId = Program.NormalizeId(inputSheet.Cells[r, idCol].Text);
 
                         if (string.IsNullOrEmpty(empId))
                             continue;
 
                         string inputValue = inputSheet.Cells[r, inputCol].Text.Trim();
                         inputTracker[empId] = inputValue;
+                        string annotationMasterValue = "Not exist";
+                        bool isMatch = false;
                         if (MasterData.ContainsKey(empId))
                         {
-                            if (MasterData[empId].ContainsKey(masterColumnName))
+                            string masterKey = MasterData[empId].Keys
+                                .FirstOrDefault(key => Program.ShrinkString(key) == Program.ShrinkString(masterColumnName));
+                            if (masterKey != null)
                             {
-                                string masterValue = MasterData[empId][masterColumnName];
+                                string masterValue = MasterData[empId][masterKey];
+                                annotationMasterValue = masterValue;
+                                string comparisonMasterValue = masterValue;
+                                string comparisonInputValue = inputValue;
                                 if (masterColumnName.ToLower().Contains("marital"))
                                 {
-                                    masterValue = masterValue.Replace("Bachelor", "B");
-                                    masterValue = masterValue.Replace("Married", "M");
-                                    masterValue = masterValue.Replace("Widowed", "W");
-                                    masterValue = masterValue.Replace("Spinster", "B");
+                                    comparisonMasterValue = comparisonMasterValue.Replace("Bachelor", "B");
+                                    comparisonMasterValue = comparisonMasterValue.Replace("Married", "M");
+                                    comparisonMasterValue = comparisonMasterValue.Replace("Widowed", "W");
+                                    comparisonMasterValue = comparisonMasterValue.Replace("Spinster", "B");
                                 }
                                 if (masterColumnName.ToLower().Contains("bank"))
                                 {
-                                    masterValue = masterValue.ToLower().Replace("pvt", "");
-                                    masterValue = masterValue.ToLower().Replace("ltd", "");
-                                    masterValue = masterValue.ToLower().Replace("branch", "");
-                                    inputValue = inputValue.ToLower().Replace("pvt", "");
-                                    inputValue = inputValue.ToLower().Replace("ltd", "");
-                                    inputValue = inputValue.ToLower().Replace("branch", "");
+                                    comparisonMasterValue = comparisonMasterValue.ToLower().Replace("pvt", "");
+                                    comparisonMasterValue = comparisonMasterValue.ToLower().Replace("ltd", "");
+                                    comparisonMasterValue = comparisonMasterValue.ToLower().Replace("branch", "");
+                                    comparisonInputValue = comparisonInputValue.ToLower().Replace("pvt", "");
+                                    comparisonInputValue = comparisonInputValue.ToLower().Replace("ltd", "");
+                                    comparisonInputValue = comparisonInputValue.ToLower().Replace("branch", "");
                                 }
-                                if (Program.ShrinkString(masterValue) != Program.ShrinkString(inputValue))
+                                bool mandatoryValueMissing = isMandatory &&
+                                    (string.IsNullOrWhiteSpace(comparisonMasterValue) || string.IsNullOrWhiteSpace(comparisonInputValue));
+                                isMatch = !mandatoryValueMissing && Program.ShrinkString(comparisonMasterValue) == Program.ShrinkString(comparisonInputValue);
+                                if (mandatoryValueMissing)
                                 {
-                                    string diff = $"{empId} | {masterColumnName} | Master:{masterValue} | Input:{inputValue} | Sheet:{inputSheetName}";
+                                    string diff = $"{empId} | {masterColumnName} | Master:{comparisonMasterValue} | Input:{comparisonInputValue} | MandatoryValueMissing";
                                     Differences.Add(diff);
                                 }
+                                else if (!isMatch)
+                                {
+                                    string diff = $"{empId} | {masterColumnName} | Master:{comparisonMasterValue} | Input:{comparisonInputValue} | Sheet:{inputSheetName}";
+                                    Differences.Add(diff);
+                                }
+                            }
+                            else if (isMandatory)
+                            {
+                                string diff = $"{empId} | {masterColumnName} | Master:Not exist | Input:{inputValue} | MandatoryValueMissing";
+                                Differences.Add(diff);
                             }
                         }
                         else
                         {
-                            string diff = $"{empId} | {masterColumnName} | Master:Not exist | Input:{inputValue} | Sheet:{inputSheetName}";
+                            string suffix = isMandatory
+                                ? " | MandatoryValueMissing"
+                                : " | Sheet:" + inputSheetName;
+                            string diff = $"{empId} | {masterColumnName} | Master:Not exist | Input:{inputValue}" + suffix;
                             Differences.Add(diff);
                         }
+                        ComparisonAnnotations.Add(new ComparisonAnnotation
+                        {
+                            SheetName = inputSheetName,
+                            InputColumnName = inputColumnName,
+                            MasterColumnName = masterColumnName,
+                            InputColumn = inputCol,
+                            InputRow = r,
+                            MasterValue = annotationMasterValue,
+                            IsMatch = isMatch
+                        });
                     }
                     //-------------------------------------
                     // MASTER CHANGE vs INPUT VALIDATION
@@ -444,10 +560,96 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Program.Log("Compare Error : " + ex.Message +masterColumnName + inputSheetName + inputColumnName);
+                Program.Log("Column comparison error for Master='" + masterColumnName + "', Sheet='" + inputSheetName + "', Input='" + inputColumnName + "': " + ex);
+                throw;
             }
         }
 
-        
+        public static void SavePayrollInputWithComparisons()
+        {
+            try
+            {
+                string copiedInputFile = Path.Combine(Program.runFolder, Path.GetFileName(Program.payrollInputFile));
+                File.Copy(Program.payrollInputFile, copiedInputFile, true);
+                if (ComparisonAnnotations.Count == 0)
+                    Program.Log("No comparison annotations were collected; the copied payroll workbook will not receive master/status columns.");
+
+                using (var package = new ExcelPackage(new FileInfo(copiedInputFile)))
+                {
+                    var annotationsBySheet = ComparisonAnnotations
+                        .GroupBy(a => a.SheetName, StringComparer.OrdinalIgnoreCase);
+
+                    foreach (var sheetGroup in annotationsBySheet)
+                    {
+                        var sheet = package.Workbook.Worksheets
+                            .FirstOrDefault(w => Program.ShrinkString(w.Name) == Program.ShrinkString(sheetGroup.Key));
+                        if (sheet == null)
+                        {
+                            Program.Log("Sheet '" + sheetGroup.Key + "' was not found in the copied payroll workbook; comparison columns were not written for it.");
+                            continue;
+                        }
+
+                        var comparisonGroups = sheetGroup
+                            .GroupBy(a => new { a.InputColumn, a.InputColumnName, a.MasterColumnName })
+                            .OrderBy(group => group.Key.InputColumn);
+                        var insertedPairsByOriginalColumn = new Dictionary<int, int>();
+
+                        foreach (var comparisonGroup in comparisonGroups)
+                        {
+                            var rows = comparisonGroup.ToList();
+                            int originalInputColumn = comparisonGroup.Key.InputColumn;
+                            int sameColumnPairIndex = insertedPairsByOriginalColumn.ContainsKey(originalInputColumn)
+                                ? insertedPairsByOriginalColumn[originalInputColumn]
+                                : 0;
+
+                            // Work from original column indices, not header text. Header names
+                            // can repeat on a worksheet, and inserted pairs shift later columns.
+                            int columnsInsertedBeforeCurrent = insertedPairsByOriginalColumn
+                                .Where(pair => pair.Key < originalInputColumn)
+                                .Sum(pair => pair.Value * 2);
+                            int currentInputColumn = originalInputColumn + columnsInsertedBeforeCurrent;
+
+                            int masterValueColumn = currentInputColumn + 1 + (sameColumnPairIndex * 2);
+                            int statusColumn = masterValueColumn + 1;
+
+                            // Insert one pair per compared field, then populate that pair for every employee row.
+                            sheet.InsertColumn(masterValueColumn, 1);
+                            sheet.InsertColumn(statusColumn, 1);
+
+                            sheet.Cells[1, masterValueColumn].Value = comparisonGroup.Key.MasterColumnName + " Master Value";
+                            sheet.Cells[1, statusColumn].Value = comparisonGroup.Key.MasterColumnName + " True/False";
+
+                            foreach (var comparison in rows)
+                            {
+                                sheet.Cells[comparison.InputRow, masterValueColumn].Value = comparison.MasterValue;
+
+                                // Status column in the payroll input copy only: simple formula, e.g. =E2=F2
+                                string inputRef = ExcelCellBase.GetAddress(comparison.InputRow, currentInputColumn);
+                                string masterRef = ExcelCellBase.GetAddress(comparison.InputRow, masterValueColumn);
+                                sheet.Cells[comparison.InputRow, statusColumn].Formula = inputRef + "=" + masterRef;
+                            }
+
+                            insertedPairsByOriginalColumn[originalInputColumn] = sameColumnPairIndex + 1;
+                        }
+                    }
+
+                    foreach (var sheet in package.Workbook.Worksheets)
+                    {
+                        if (sheet.Dimension != null)
+                            sheet.Cells[sheet.Dimension.Address].AutoFitColumns();
+                    }
+
+                    package.Save();
+                }
+                Program.Log("Saved payroll comparison columns to " + copiedInputFile + ". Annotation rows: " + ComparisonAnnotations.Count + ".");
+            }
+            catch (Exception ex)
+            {
+                Program.Log("Save Payroll Input With Comparisons Error : " + ex.Message);
+                throw;
+            }
+        }
+
+
     }
 }

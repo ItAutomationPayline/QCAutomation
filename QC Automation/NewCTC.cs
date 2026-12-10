@@ -187,21 +187,52 @@ namespace QC_Automation
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+                {
+                    Program.Log("CTC comparison skipped: payroll input file path is empty or the file does not exist.");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Program.configFile) || !File.Exists(Program.configFile))
+                {
+                    if (!string.IsNullOrWhiteSpace(Master.OutputClientFolder) && Directory.Exists(Master.OutputClientFolder))
+                    {
+                        Program.configFile = Directory.GetFiles(Master.OutputClientFolder, "*config*", SearchOption.TopDirectoryOnly)
+                            .FirstOrDefault();
+                    }
+                }
+
+                if (string.IsNullOrWhiteSpace(Program.configFile) || !File.Exists(Program.configFile))
+                {
+                    Program.Log("CTC comparison skipped: no config workbook was found in the client output folder, or its path is invalid.");
+                    return;
+                }
+
                 using (var p = new ExcelPackage(new FileInfo(Program.configFile)))
                 {
-                    ///---------------------------------------
-                    /// CHECK "CTC New" SHEET EXISTS
-                    ///---------------------------------------
-
-
+                    var newSheet = p.Workbook.Worksheets["CTC New"];
+                    var fromFirstSheetConfig = p.Workbook.Worksheets["CTC From 1st"];
+                    if (newSheet == null || newSheet.Dimension == null)
+                        Program.Log("CTC New comparison skipped: sheet 'CTC New' is missing or empty in config file " + Path.GetFileName(Program.configFile) + ".");
+                    if (fromFirstSheetConfig == null || fromFirstSheetConfig.Dimension == null)
+                        Program.Log("CTC From 1st comparison skipped: sheet 'CTC From 1st' is missing or empty in config file " + Path.GetFileName(Program.configFile) + ".");
+                    if ((newSheet == null || newSheet.Dimension == null) &&
+                        (fromFirstSheetConfig == null || fromFirstSheetConfig.Dimension == null))
+                    {
+                        Program.Log("CTC comparison skipped: config file has neither 'CTC New' nor 'CTC From 1st'.");
+                        return;
+                    }
 
                     using (var package = new ExcelPackage(new FileInfo(filePath)))
                     {
-
-
-
                         var inputSheet = package.Workbook.Worksheets["Payments and Deductions"];
-                        var joinerSheet = package.Workbook.Worksheets["Joiner and Changes "];
+                        if (inputSheet == null || inputSheet.Dimension == null)
+                        {
+                            Program.Log("CTC comparison skipped: input sheet 'Payments and Deductions' is missing or empty in " + Path.GetFileName(filePath) + ".");
+                            return;
+                        }
+                        var joinerSheet = package.Workbook.Worksheets
+                            .FirstOrDefault(sheet => Program.ShrinkString(sheet.Name) == Program.ShrinkString("Joiner and Changes"));
                         int inputLastRow = inputSheet.Dimension.End.Row;
 
                         int hridCol = Program.getColumnNumber(filePath, inputSheet.Name, "HR ID");
@@ -209,6 +240,11 @@ namespace QC_Automation
                         int amountCol = Program.getColumnNumber(filePath, inputSheet.Name, "Amount");
                         int freqAmtCol = Program.getColumnNumber(filePath, inputSheet.Name, "Frequency Amount");
                         int startDateCol = Program.getColumnNumber(filePath, inputSheet.Name, "Start Date");
+                        if (hridCol < 1 || codeCol < 1 || amountCol < 1 || freqAmtCol < 1 || startDateCol < 1)
+                        {
+                            Program.Log("CTC comparison skipped: one or more required columns (HR ID, Pay Element Short Code, Amount, Frequency Amount, Start Date) are missing from 'Payments and Deductions'.");
+                            return;
+                        }
 
                         //---------------------------------------
                         // BUILD PAYMENT DATA (new joiners)
@@ -252,11 +288,8 @@ namespace QC_Automation
                             }
                         }
                         #region CTC New
-                        bool sheetExists = p.Workbook.Worksheets["CTC New"] != null;
-                        if (sheetExists)
+                        if (newSheet != null && newSheet.Dimension != null)
                         {
-                            var newSheet = p.Workbook.Worksheets["CTC New"];
-                            if (newSheet == null) return;
                             int newLastRow = newSheet.Dimension.End.Row;
                             //---------------------------------------
                             // LOOP NEW JOINERS → CTC New sheet
@@ -283,14 +316,10 @@ namespace QC_Automation
                                 }
                             }
                         }
-                        else
-                        {
-                            Master.Differences.Add($"{"Sheet missing"}|{"CTC New"}|As the sheet is missing in config file CTC checking of new joiners not processed.||");
-                        }
                         #endregion
 
                         #region Revision from 1st
-                        sheetExists = p.Workbook.Worksheets["CTC From 1st"] != null;
+                        bool sheetExists = fromFirstSheetConfig != null && fromFirstSheetConfig.Dimension != null;
                         //---------------------------------------
                         // CHECK "CTC From 1st" SHEET EXISTS
                         // — exit early if missing
@@ -364,7 +393,7 @@ namespace QC_Automation
                         }
                         else 
                         {
-                            Master.Differences.Add($"{"Sheet missing"}|{"CTC From 1st"}|As the sheet is missing in config file |revision CTC checking from 1st of input month not processed.|");
+                            Program.Log("CTC From 1st comparison skipped: config sheet is missing or empty.");
                         }
                         #endregion
                     }
@@ -374,7 +403,7 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Program.Log("CTC Compare Error : " + ex.Message);
+                Program.Log("CTC Compare Error : " + ex);
             }
         }
 

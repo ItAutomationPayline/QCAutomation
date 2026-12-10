@@ -19,45 +19,39 @@ namespace QC_Automation
         public static string currentMasterFile;
         public static string gtnFile;
         public static string configFile;
+        public static string columnComparisonConfigFile;
         public static string runFolder;
         public static string clientName;
         public static int previousmonthdays;
         public static int currentmonthdays;
-        public static void DeleteColumnFromBothMasters()
+        private static string FindMonthlyInputFile(string fileType, int year, int month)
         {
-            string prevempmaster = Directory.GetFiles(inputFolder, "*.xlsx")
-                .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("previous")).FirstOrDefault();
-            string currempmaster = Directory.GetFiles(inputFolder, "*.xlsx")
-                .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("current")).FirstOrDefault();
-            using (var package = new ExcelPackage(new FileInfo(prevempmaster)))
-            {
-                var worksheet = package.Workbook.Worksheets[0];
-                // Column AF is column 32 (A=1, B=2, ..., AF=32)
-                if (worksheet.Cells[1,32].Text == "BankName")
+            string monthName = new DateTime(year, month, 1).ToString("MMMM", System.Globalization.CultureInfo.InvariantCulture);
+            string match = Directory.GetFiles(inputFolder, "*.xlsx")
+                .Where(f =>
                 {
-                    worksheet.DeleteColumn(32);
-                    // Save the changes
-                    package.Save();
-                }
-            }
-            // Delete column AF from current master
-            using (var package = new ExcelPackage(new FileInfo(currempmaster)))
-            {
-                var worksheet = package.Workbook.Worksheets[0];
-                // Column AF is column 32 (A=1, B=2, ..., AF=32)
-                if (worksheet.Cells[1, 32].Text == "BankName")
-                {
-                    worksheet.DeleteColumn(32);
-                    // Save the changes
-                    package.Save();
-                }
-            }
+                    string name = Path.GetFileNameWithoutExtension(f);
+                    return name.IndexOf(fileType, StringComparison.OrdinalIgnoreCase) >= 0 &&
+                           name.IndexOf(monthName, StringComparison.OrdinalIgnoreCase) >= 0 &&
+                           name.IndexOf(year.ToString(), StringComparison.OrdinalIgnoreCase) >= 0;
+                })
+                .SingleOrDefault();
+
+            if (match == null)
+                throw new FileNotFoundException("Could not find exactly one " + fileType + " file for " + monthName + " " + year + " in " + inputFolder);
+
+            return match;
         }
+
+        private static (int year, int month) GetPreviousMonth(int year, int month)
+        {
+            DateTime previous = new DateTime(year, month, 1).AddMonths(-1);
+            return (previous.Year, previous.Month);
+        }
+
         public static void FetchPreviousEmployeeMaster()
         {
-            //string[] referencefile = Directory.GetFiles((inputFolder), "*previous*.xlsx");
-            string empmaster = Directory.GetFiles(inputFolder, "*.xlsx")
-                   .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("previous")).FirstOrDefault();
+            string empmaster = previousMasterFile;
        
             using (var package = new ExcelPackage(new FileInfo(empmaster)))
             {
@@ -83,9 +77,7 @@ namespace QC_Automation
         }
         public static void FetchCurrentEmployeeMaster()
         {
-            //string[] referencefile = Directory.GetFiles((inputFolder), "*previous*.xlsx");
-            string empmaster = Directory.GetFiles(inputFolder, "*.xlsx")
-                 .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("current")).FirstOrDefault();
+            string empmaster = currentMasterFile;
             using (var package = new ExcelPackage(new FileInfo(empmaster)))
             {
                 var worksheet = package.Workbook.Worksheets[0];
@@ -115,11 +107,12 @@ namespace QC_Automation
                 Console.WriteLine("Drop files in INPUT folder and press ENTER");
                 Console.ReadLine();
                 LocateFiles();
+                Console.WriteLine("Payroll month : " + GetPayrollMonthLabel());
+                Console.WriteLine("Previous month : " + GetPreviousPayrollMonthLabel());
                 PrepareClientFolder(payrollInputFile);
                 //-----------------------------------
                 // GENERATE MASTER
                 //-----------------------------------
-                DeleteColumnFromBothMasters();
                 FetchPreviousEmployeeMaster();
                 FetchCurrentEmployeeMaster();
                 Master.GenerateNewMaster();
@@ -133,40 +126,7 @@ namespace QC_Automation
                 //-----------------------------------
                 previousmonthdays = GetPreviousMonthTotalDays();
                 currentmonthdays = GetCurrentMonthTotalDays();
-                Master.CompareInputWithMasterColumns("BirthDate", "Joiner and Changes", "Date of Birth");
-                Master.CompareInputWithMasterColumns("MaritalStatus", "Joiner and Changes", "Marital Status");
-                Master.CompareInputWithMasterColumns("Pension Scheme", "Joiner and Changes", "Employee Pension Scheme");
-                Master.CompareInputWithMasterColumns("PANo", "Joiner and Changes", "Permanent Account Number (PAN)");
-                Master.CompareInputWithMasterColumns("UAN", "Joiner and Changes", "Universal Account Number (UAN)");
-                Master.CompareInputWithMasterColumns("Designation", "Joiner and Changes", "Job Title");
-                Master.CompareInputWithMasterColumns("Nationality", "Joiner and Changes", "Nationality");
-                Master.CompareInputWithMasterColumns("Gender", "Joiner and Changes ", "Gender");
-                Master.CompareInputWithMasterColumns("JoinedOn", "Joiner and Changes", "Payroll Start Date");
-                Master.CompareInputWithMasterColumns("Email", "Joiner and Changes", "Email Address");
-                Master.CompareInputWithMasterColumns("PRAN", "Joiner and Changes", "PRAN Number");
-                using (var p = new ExcelPackage(new FileInfo(payrollInputFile)))
-                {
-                    bool sheetExists = p.Workbook.Worksheets["Beneficiaries Data"] != null;
-                    if (sheetExists)
-                    {
-                        Master.CompareInputWithMasterColumns("BankName", "Beneficiaries Data", "Bank Name");
-                        Master.CompareInputWithMasterColumns("NameAsPerBank", "Beneficiaries Data", "Beneficiary Name");
-                        Master.CompareInputWithMasterColumns("IFSC", "Beneficiaries Data", "Sort Code");
-                        Master.CompareInputWithMasterColumns("AccountNo", "Beneficiaries Data", "Account Number");
-                    }
-                    
-                    sheetExists = p.Workbook.Worksheets["Leavers Data"] != null;
-                    if (sheetExists)
-                    {
-                        Master.CompareInputWithMasterColumns("ResignedDate", "Leavers Data", "Payroll End Date");
-                        Master.CompareInputWithMasterColumns("InActiveFrom", "Leavers Data", "Payroll End Date");
-                    }
-                    sheetExists = p.Workbook.Worksheets["Payments and Deductions"] != null;
-                    if (sheetExists)
-                    {
-                        Master.CompareInputWithMasterColumns("ResignedDate", "Leavers Data", "Payroll End Date");
-                    }
-                }
+                RunConfiguredColumnComparisons();
                 Variable.CompareVariableWithGTN(payrollInputFile);
                 NewCTC.CompareNewCTCWithMaster(payrollInputFile);
                 //------------------------------------
@@ -183,7 +143,239 @@ namespace QC_Automation
             catch (Exception ex)
             {
                 Log("Main Error : " + ex.Message);
+                Console.WriteLine("The application stopped because of the error above. Press ENTER to close.");
+                Console.ReadLine();
             }
+        }
+
+        private class ColumnMapping
+        {
+            public int ConfigRow;
+            public string MasterName;
+            public string SheetName;
+            public string InputName;
+            public bool IsMandatory;
+        }
+
+        private static void RunConfiguredColumnComparisons()
+        {
+            columnComparisonConfigFile = FindColumnComparisonConfig();
+            using (var configPackage = new ExcelPackage(new FileInfo(columnComparisonConfigFile)))
+            {
+                var configSheet = configPackage.Workbook.Worksheets
+                    .FirstOrDefault(sheet => ShrinkString(sheet.Name) == ShrinkString("Column Comparison"));
+                if (configSheet == null || configSheet.Dimension == null)
+                    throw new InvalidDataException("The config workbook must contain a non-empty 'Column Comparison' sheet.");
+
+                int headerRow, masterColumn, inputSheet, inputColumn;
+                if (!TryFindComparisonHeaders(configSheet, out headerRow, out masterColumn, out inputSheet, out inputColumn))
+                    throw new InvalidDataException("'Column Comparison' must have headers: Master Column name, Input Sheet name, Input Column name.");
+                int mandatoryColumn = FindHeaderColumn(configSheet, headerRow, "Mandatory");
+
+                var masterHeaders = new HashSet<string>(
+                    Master.MasterData.Values.SelectMany(values => values.Keys).Select(key => ShrinkString(key)));
+
+                //-----------------------------------
+                // 1) READ + VALIDATE EVERY CONFIG ROW FIRST
+                //    (all problems are reported together instead of stopping at the first one)
+                //-----------------------------------
+                var mappings = new List<ColumnMapping>();
+                var problems = new List<string>();
+                var seen = new HashSet<string>();
+
+                using (var inputPackage = new ExcelPackage(new FileInfo(payrollInputFile)))
+                {
+                    for (int row = headerRow + 1; row <= configSheet.Dimension.End.Row; row++)
+                    {
+                        string masterName = configSheet.Cells[row, masterColumn].Text.Trim();
+                        string sheetName = configSheet.Cells[row, inputSheet].Text.Trim();
+                        string inputName = configSheet.Cells[row, inputColumn].Text.Trim();
+                        bool isMandatory = mandatoryColumn > 0 && IsEnabled(configSheet.Cells[row, mandatoryColumn].Text);
+
+                        if (string.IsNullOrWhiteSpace(masterName) && string.IsNullOrWhiteSpace(sheetName) && string.IsNullOrWhiteSpace(inputName))
+                            continue;
+                        if (string.IsNullOrWhiteSpace(masterName) || string.IsNullOrWhiteSpace(sheetName) || string.IsNullOrWhiteSpace(inputName))
+                        {
+                            problems.Add("Row " + row + ": incomplete entry. Fill Master Column name, Input Sheet name and Input Column name.");
+                            continue;
+                        }
+
+                        string key = ShrinkString(masterName) + "|" + ShrinkString(sheetName) + "|" + ShrinkString(inputName);
+                        if (!seen.Add(key))
+                        {
+                            Log("Column Comparison row " + row + " duplicates an earlier row and was ignored: " + masterName + " / " + sheetName + " / " + inputName);
+                            continue;
+                        }
+
+                        int problemsBefore = problems.Count;
+
+                        if (!masterHeaders.Contains(ShrinkString(masterName)))
+                            problems.Add("Row " + row + ": master column '" + masterName + "' was not found in the current master.");
+
+                        string wantedSheet = ShrinkString(sheetName);
+                        var inputWorksheet = inputPackage.Workbook.Worksheets
+                            .FirstOrDefault(sheet => ShrinkString(sheet.Name) == wantedSheet);
+                        if (inputWorksheet == null || inputWorksheet.Dimension == null)
+                            problems.Add("Row " + row + ": input sheet '" + sheetName + "' was not found (or is empty) in " + Path.GetFileName(payrollInputFile) + ".");
+                        else
+                        {
+                            string wantedHeader = ShrinkString(inputName);
+                            int headerMatches = Enumerable.Range(1, inputWorksheet.Dimension.End.Column)
+                                .Count(column => ShrinkString(inputWorksheet.Cells[1, column].Text) == wantedHeader);
+                            if (headerMatches == 0)
+                                problems.Add("Row " + row + ": input column '" + inputName + "' is not a header in row 1 of sheet '" + sheetName + "'.");
+                            else if (headerMatches > 1)
+                                problems.Add("Row " + row + ": input column '" + inputName + "' appears more than once in row 1 of sheet '" + sheetName + "'.");
+                        }
+
+                        if (problems.Count == problemsBefore)
+                            mappings.Add(new ColumnMapping { ConfigRow = row, MasterName = masterName, SheetName = sheetName, InputName = inputName, IsMandatory = isMandatory });
+                    }
+                }
+
+                if (problems.Count > 0)
+                    throw new InvalidDataException(
+                        "The 'Column Comparison' sheet in " + Path.GetFileName(columnComparisonConfigFile) + " has problems:" +
+                        Environment.NewLine + " - " + string.Join(Environment.NewLine + " - ", problems));
+                if (mappings.Count == 0)
+                    throw new InvalidDataException("The 'Column Comparison' sheet has headers but no mappings. Add one mapping per row beneath the headers.");
+
+                //-----------------------------------
+                // 2) RUN EVERY MAPPING
+                //-----------------------------------
+                foreach (var mapping in mappings)
+                {
+                    int annotationCountBefore = Master.ComparisonAnnotations.Count;
+                    Master.CompareInputWithMasterColumns(mapping.MasterName, mapping.SheetName, mapping.InputName, mapping.IsMandatory);
+                    int addedAnnotations = Master.ComparisonAnnotations.Count - annotationCountBefore;
+                    if (addedAnnotations == 0)
+                        Log("WARNING - column comparison produced no rows (config row " + mapping.ConfigRow + "): Master='" + mapping.MasterName + "', Sheet='" + mapping.SheetName + "', Input='" + mapping.InputName + "'. Check that the sheet has employee ids and data below row 1.");
+                    else
+                        Log("Column comparison loaded " + addedAnnotations + " rows (config row " + mapping.ConfigRow + "): Master='" + mapping.MasterName + "', Sheet='" + mapping.SheetName + "', Input='" + mapping.InputName + "'.");
+                }
+
+                Log("Column comparison finished: " + mappings.Count + " mapping(s) processed from " + Path.GetFileName(columnComparisonConfigFile) + ".");
+                if (Master.ComparisonAnnotations.Count == 0)
+                    throw new InvalidDataException("No employee rows were compared. Check that the configured input sheets contain employee ids and data beneath the row 1 headers.");
+            }
+        }
+
+        // Config files of the detected client: <Output>\<client>\ first, then Input\ and the app folder as a fallback.
+        private static string FindColumnComparisonConfig()
+        {
+            var folders = new List<string>();
+            if (!string.IsNullOrWhiteSpace(Master.OutputClientFolder))
+                folders.Add(Master.OutputClientFolder);
+            folders.Add(inputFolder);
+            folders.Add(basePath);
+
+            var searched = new List<string>();
+            foreach (string folder in folders.Where(f => Directory.Exists(f)).Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                searched.Add(folder);
+                var matching = GetConfigCandidates(folder).Where(WorkbookHasColumnComparisonSheet).ToList();
+                if (matching.Count == 0)
+                    continue;
+
+                string chosen = matching.FirstOrDefault(path =>
+                    Path.GetFileNameWithoutExtension(path).Equals("Config", StringComparison.OrdinalIgnoreCase));
+                if (chosen == null && matching.Count == 1)
+                    chosen = matching[0];
+                if (chosen == null)
+                    throw new InvalidDataException("Multiple config workbooks in '" + folder + "' contain a 'Column Comparison' sheet (" +
+                        string.Join(", ", matching.Select(path => Path.GetFileName(path))) + "). Keep one, or name the intended workbook 'Config.xlsx'.");
+
+                if (!string.Equals(folder, Master.OutputClientFolder, StringComparison.OrdinalIgnoreCase))
+                    Console.WriteLine("WARNING: no config with a 'Column Comparison' sheet in client folder '" + Master.OutputClientFolder + "'. Falling back to a config in '" + folder + "'.");
+                Console.WriteLine("Using Column Comparison config : " + chosen);
+                return chosen;
+            }
+
+            throw new FileNotFoundException(
+                "Could not find an Excel config workbook containing a 'Column Comparison' sheet in " +
+                string.Join(" or ", searched) + ".");
+        }
+
+        // Config workbook of the detected client (used by the variable-pay steps). Client folder only.
+        public static string FindClientConfigFile()
+        {
+            string folder = Master.OutputClientFolder;
+            if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
+                return null;
+            return GetConfigCandidates(folder).FirstOrDefault();
+        }
+
+        // *.xlsx files whose name contains "config" (or "column comparison"); Excel's ~$ lock files are ignored.
+        private static List<string> GetConfigCandidates(string folder)
+        {
+            return Directory.GetFiles(folder, "*.xlsx", SearchOption.TopDirectoryOnly)
+                .Where(path =>
+                {
+                    string name = Path.GetFileNameWithoutExtension(path);
+                    if (name.StartsWith("~$"))
+                        return false;
+                    return name.IndexOf("config", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                           ShrinkString(name).IndexOf("columncomparison", StringComparison.Ordinal) >= 0;
+                })
+                .OrderBy(path =>
+                {
+                    string name = Path.GetFileNameWithoutExtension(path);
+                    if (name.Equals("Config", StringComparison.OrdinalIgnoreCase)) return 0;
+                    if (name.StartsWith("Config", StringComparison.OrdinalIgnoreCase)) return 1;
+                    return 2;
+                })
+                .ThenBy(path => path, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
+
+        private static bool WorkbookHasColumnComparisonSheet(string path)
+        {
+            try
+            {
+                using (var package = new ExcelPackage(new FileInfo(path)))
+                    return package.Workbook.Worksheets
+                        .Any(sheet => ShrinkString(sheet.Name) == ShrinkString("Column Comparison"));
+            }
+            catch (Exception ex)
+            {
+                // Do not skip it silently - that would make a different config get picked.
+                throw new InvalidDataException("Could not open config workbook '" + path + "'. If it is open in Excel, close it and run again. " + ex.Message, ex);
+            }
+        }
+
+        // The header row may not be row 1 (e.g. a title above it), so look in the first 10 rows.
+        private static bool TryFindComparisonHeaders(ExcelWorksheet worksheet, out int headerRow, out int masterColumn, out int inputSheet, out int inputColumn)
+        {
+            int lastRow = Math.Min(worksheet.Dimension.End.Row, 10);
+            for (int row = 1; row <= lastRow; row++)
+            {
+                masterColumn = FindHeaderColumn(worksheet, row, "Master Column name");
+                inputSheet = FindHeaderColumn(worksheet, row, "Input Sheet name");
+                inputColumn = FindHeaderColumn(worksheet, row, "Input Column name");
+                if (masterColumn > 0 && inputSheet > 0 && inputColumn > 0)
+                {
+                    headerRow = row;
+                    return true;
+                }
+            }
+            headerRow = masterColumn = inputSheet = inputColumn = -1;
+            return false;
+        }
+
+        private static int FindHeaderColumn(ExcelWorksheet worksheet, int row, string headerName)
+        {
+            for (int column = 1; column <= worksheet.Dimension.End.Column; column++)
+            {
+                if (ShrinkString(worksheet.Cells[row, column].Text) == ShrinkString(headerName))
+                    return column;
+            }
+            return -1;
+        }
+
+        private static bool IsEnabled(string value)
+        {
+            string normalized = ShrinkString(value);
+            return normalized == "yes" || normalized == "true" || normalized == "1" || normalized == "mandatory";
         }
 
         //-----------------------------------
@@ -193,17 +385,29 @@ namespace QC_Automation
         public static void LocateFiles()
         {
             payrollInputFile = Directory.GetFiles(inputFolder, "*Payroll_Data*.xlsx").First();
-            previousMasterFile = Directory.GetFiles(inputFolder, "*.xlsx")
-                   .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("previous")).FirstOrDefault();
-            currentMasterFile = Directory.GetFiles(inputFolder, "*.xlsx")
-                   .Where(f => f.ToLower().Contains("master") && f.ToLower().Contains("current")).FirstOrDefault();
-            gtnFile = Directory.GetFiles(inputFolder, "*.xlsx")
-                   .Where(f => f.ToLower().Contains("gtn") && f.ToLower().Contains("gtn")).FirstOrDefault();
+            var (year, month) = ExtractYearMonthFromFileName(Path.GetFileName(payrollInputFile));
+            var (previousYear, previousMonth) = GetPreviousMonth(year, month);
+            previousMasterFile = FindMonthlyInputFile("master", previousYear, previousMonth);
+            currentMasterFile = FindMonthlyInputFile("master", year, month);
+            gtnFile = FindMonthlyInputFile("gtn", year, month);
 
             Console.WriteLine("Using Payroll Data : " + Path.GetFileName(payrollInputFile));
-            Console.WriteLine("Using Previous Master : " + Path.GetFileName(previousMasterFile));
-            Console.WriteLine("Using Current Master : " + Path.GetFileName(currentMasterFile));
-            Console.WriteLine("Using GTN : " + Path.GetFileName(gtnFile));
+            Console.WriteLine("Using Previous Master (" + GetPreviousPayrollMonthLabel() + ") : " + Path.GetFileName(previousMasterFile));
+            Console.WriteLine("Using Current Master (" + GetPayrollMonthLabel() + ") : " + Path.GetFileName(currentMasterFile));
+            Console.WriteLine("Using Current Month GTN (" + GetPayrollMonthLabel() + ") : " + Path.GetFileName(gtnFile));
+        }
+
+        public static string GetPayrollMonthLabel()
+        {
+            var (year, month) = ExtractYearMonthFromFileName(Path.GetFileName(payrollInputFile));
+            return new DateTime(year, month, 1).ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        public static string GetPreviousPayrollMonthLabel()
+        {
+            var (year, month) = ExtractYearMonthFromFileName(Path.GetFileName(payrollInputFile));
+            var (previousYear, previousMonth) = GetPreviousMonth(year, month);
+            return new DateTime(previousYear, previousMonth, 1).ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         //-----------------------------------
@@ -215,69 +419,46 @@ namespace QC_Automation
             string filename = Path.GetFileName(inputFile).ToLower();
             string formattedDate = DateTime.Now.ToString("yyyyMMdd");
 
-            string[] directories = Directory.GetDirectories(outputRoot);
+            if (!Directory.Exists(outputRoot))
+                throw new DirectoryNotFoundException("Output folder not found: " + outputRoot + ". Create Output\\<ClientName>\\ and put the client's Config.xlsx in it.");
 
-            foreach (string dir in directories)
+            // Every client folder whose name appears in the payroll file name is a candidate;
+            // the longest (most specific) name wins, so "abc def" beats "abc".
+            string bestMatch = null;
+            foreach (string dir in Directory.GetDirectories(outputRoot))
             {
                 string folderName = Path.GetFileName(dir);
                 string folderLower = folderName.ToLower();
 
-                // Case 1: Folder name without spaces
+                bool isMatch;
                 if (!folderLower.Contains(" "))
                 {
-                    if (filename.Contains(folderLower))
-                    {
-                        clientName = folderName;
-
-                        Master.OutputClientFolder = Path.Combine(outputRoot, clientName);
-
-                        runFolder = Path.Combine(
-                            outputRoot,
-                            clientName,
-                            formattedDate + " " + clientName);
-
-                        Directory.CreateDirectory(runFolder);
-
-                        Console.WriteLine("Client Detected : " + clientName);
-                        Console.WriteLine("Output Folder Created : " + runFolder);
-
-                        break;
-                    }
+                    // Case 1: Folder name without spaces
+                    isMatch = filename.Contains(folderLower);
                 }
-                // Case 2: Folder name WITH spaces
                 else
                 {
-                    string[] parts = folderLower.Split(' ');
-                    int matchCount = 0;
-
-                    foreach (string part in parts)
-                    {
-                        if (filename.Contains(part))
-                        {
-                            matchCount++;
-                        }
-                    }
-
-                    if (matchCount == parts.Length)
-                    {
-                        clientName = folderName;
-
-                        Master.OutputClientFolder = Path.Combine(outputRoot, clientName);
-
-                        runFolder = Path.Combine(
-                            outputRoot,
-                            clientName,
-                            formattedDate + " " + clientName);
-
-                        Directory.CreateDirectory(runFolder);
-
-                        Console.WriteLine("Client Detected : " + clientName);
-                        Console.WriteLine("Output Folder Created : " + runFolder);
-
-                        break;
-                    }
+                    // Case 2: Folder name WITH spaces - every word must be in the file name
+                    isMatch = folderLower
+                        .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries)
+                        .All(part => filename.Contains(part));
                 }
+
+                if (isMatch && (bestMatch == null || folderName.Length > bestMatch.Length))
+                    bestMatch = folderName;
             }
+
+            if (bestMatch == null)
+                throw new DirectoryNotFoundException("No client folder under '" + outputRoot + "' matches the payroll file name '" +
+                    Path.GetFileName(inputFile) + "'. Create Output\\<ClientName>\\ (name must appear in the file name) and put the client's Config.xlsx in it.");
+
+            clientName = bestMatch;
+            Master.OutputClientFolder = Path.Combine(outputRoot, clientName);
+            runFolder = Path.Combine(outputRoot, clientName, formattedDate + " " + clientName);
+            Directory.CreateDirectory(runFolder);
+
+            Console.WriteLine("Client Detected : " + clientName);
+            Console.WriteLine("Output Folder Created : " + runFolder);
         }
 
         //-----------------------------------
@@ -305,12 +486,23 @@ namespace QC_Automation
                 {
                     var parts = item.Split('|');
 
-                    ws.Cells[row, 1].Value = parts[0];
-                    ws.Cells[row, 2].Value = parts[1];
-                    ws.Cells[row, 3].Value = parts[2].Replace("Master:", "");
-                    ws.Cells[row, 4].Value = parts[3].Replace("Input:", "");
+                    if (parts.Length < 4)
+                    {
+                        ws.Cells[row, 1].Value = item;
+                        ws.Cells[row, 6].Value = "Unparsed difference";
+                        row++;
+                        continue;
+                    }
+
+                    ws.Cells[row, 1].Value = parts[0].Trim();
+                    ws.Cells[row, 2].Value = parts[1].Trim();
+                    ws.Cells[row, 3].Value = parts[2].Replace("Master:", "").Trim();
+                    ws.Cells[row, 4].Value = parts[3].Replace("Input:", "").Trim();
                     ws.Cells[row, 5].Value = "False";
-                    ws.Cells[row, 6].Value = "Value mismatch";
+                    bool mandatoryMissing = parts.Any(part => ShrinkString(part).Contains("mandatoryvaluemissing"));
+                    ws.Cells[row, 6].Value = mandatoryMissing
+                        ? "Kindly check the querysheet as it is mandatory value which is not present in input/master."
+                        : (parts.Length > 4 ? "Value mismatch - " + parts[4].Trim() : "Value mismatch");
 
                     row++;
                 }
@@ -319,6 +511,8 @@ namespace QC_Automation
 
                 package.SaveAs(new FileInfo(outputFile));
             }
+
+            Master.SavePayrollInputWithComparisons();
         }
         public static (int year, int month) ExtractYearMonthFromFileName(string fileName)
         {
@@ -355,7 +549,18 @@ namespace QC_Automation
         {
             if (input == null) return "";
 
-            return input.ToLower().Trim().Replace(" ", "");
+            // Drop ALL whitespace (spaces, tabs, line breaks, non-breaking spaces) and invisible
+            // characters so headers/sheet names copied from Excel or emails still match.
+            return new string(input
+                .Where(c => !char.IsWhiteSpace(c) && c != '\u00A0' && c != '\u200B' && c != '\uFEFF')
+                .ToArray()).ToLowerInvariant();
+        }
+
+        // Employee ids read as text: trim, and strip only a trailing ".0" (e.g. "1001.0" -> "1001").
+        public static string NormalizeId(string id)
+        {
+            if (id == null) return "";
+            return System.Text.RegularExpressions.Regex.Replace(id.Trim(), @"\.0+$", "");
         }
         public static int getSheetNumber(string filepath, string worksheetname)
         {
@@ -418,18 +623,7 @@ namespace QC_Automation
 
         public static void Log(string message)
         {
-            try
-            {
-                string logFile = Path.Combine(Program.runFolder,
-                    DateTime.Now.ToString("dd_MM_yyyy") + "_QA.log");
-
-                File.AppendAllText(logFile,
-                    $"{DateTime.Now} : {message}{Environment.NewLine}");
-            }
-            catch
-            {
-                Console.WriteLine("Logging failed.");
-            }
+            Console.WriteLine("{0} : {1}", DateTime.Now, message ?? string.Empty);
         }
         public static int GetCurrentMonthTotalDays()
         {

@@ -13,15 +13,31 @@ namespace QC_Automation
         {
             try
             {
+                if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+                {
+                    Program.Log("Variable comparison skipped: payroll input file path is empty or the file does not exist.");
+                    return;
+                }
+
                 using (var package = new ExcelPackage(new FileInfo(filePath)))
                 {
                     var sheet = package.Workbook.Worksheets["Variable Pay Inputs Data"];
+                    if (sheet == null || sheet.Dimension == null)
+                    {
+                        Program.Log("Variable comparison skipped: input sheet 'Variable Pay Inputs Data' is missing or empty in " + Path.GetFileName(filePath) + ".");
+                        return;
+                    }
 
                     int lastRow = sheet.Dimension.End.Row;
 
                     int hridCol = Program.getColumnNumber(filePath, sheet.Name, "HR ID");
                     int elementCol = Program.getColumnNumber(filePath, sheet.Name, "Pay Element Short Code");
                     int amountCol = Program.getColumnNumber(filePath, sheet.Name, "Amount");
+                    if (hridCol < 1 || elementCol < 1 || amountCol < 1)
+                    {
+                        Program.Log("Variable comparison skipped: required column 'HR ID', 'Pay Element Short Code', or 'Amount' is missing from 'Variable Pay Inputs Data'.");
+                        return;
+                    }
 
                     Dictionary<string, Dictionary<string, double>> variableData =
                         new Dictionary<string, Dictionary<string, double>>();
@@ -51,92 +67,63 @@ namespace QC_Automation
                     // UNITS CALCULATION
                     //---------------------------------------
 
-                    string unitsFile =
-                        Directory.GetFiles(
-                            Path.Combine(Master.OutputClientFolder),
-                            "*config*",
-                            SearchOption.TopDirectoryOnly
-                        ).FirstOrDefault();
+                    // Same lookup as the Column Comparison step: client folder, ignoring Excel ~$ lock files.
+                    string configFile = Program.FindClientConfigFile();
 
-                    if (unitsFile != null)
+                    if (configFile != null)
                     {
-                        using (var unitsPackage = new ExcelPackage(new FileInfo(unitsFile)))
+                        using (var unitsPackage = new ExcelPackage(new FileInfo(configFile)))
                         {
                             var unitSheet = unitsPackage.Workbook.Worksheets["Variable Units Calculation"];
-
-                            int unitLastRow = unitSheet.Dimension.End.Row;
-
-                            Dictionary<string, string> unitFormulas =
-                                new Dictionary<string, string>();
-
-                            for (int r = 2; r <= unitLastRow; r++)
+                            if (unitSheet == null || unitSheet.Dimension == null)
+                                Program.Log("Variable unit calculation skipped: config file '" + Path.GetFileName(configFile) + "' has no populated 'Variable Units Calculation' sheet. Continuing with input amounts.");
+                            else
                             {
-                                string col = unitSheet.Cells[r, 1].Text.Trim();
-                                string formula = unitSheet.Cells[r, 2].Text.Trim();
+                                int unitLastRow = unitSheet.Dimension.End.Row;
+                                Dictionary<string, string> unitFormulas = new Dictionary<string, string>();
 
-                                if (!string.IsNullOrEmpty(col))
+                                for (int r = 2; r <= unitLastRow; r++)
                                 {
-                                    unitFormulas[
-                                        Program.ShrinkString(col)
-                                    ] = formula;
+                                    string col = unitSheet.Cells[r, 1].Text.Trim();
+                                    string formula = unitSheet.Cells[r, 2].Text.Trim();
+                                    if (!string.IsNullOrEmpty(col))
+                                        unitFormulas[Program.ShrinkString(col)] = formula;
                                 }
-                            }
 
-                            //---------------------------------------
-                            // APPLY FORMULAS
-                            //---------------------------------------
-
-                            foreach (var emp in variableData.Keys.ToList())
-                            {
-                                foreach (var element in variableData[emp].Keys.ToList())
+                                foreach (var emp in variableData.Keys.ToList())
                                 {
-                                    string key = Program.ShrinkString(element);
-
-                                    if (!unitFormulas.ContainsKey(key))
-                                        continue;
-
-                                    string formula = unitFormulas[key];
-                                    formula = formula.Replace("+", " +  ");
-                                    formula = formula.Replace("-", " - ");
-                                    formula = formula.Replace("*", " * ");
-                                    formula = formula.Replace("/", " / ");
-                                    try
+                                    foreach (var element in variableData[emp].Keys.ToList())
                                     {
-                                        formula = formula.Replace("amt(", "amount(");
+                                        string key = Program.ShrinkString(element);
+                                        if (!unitFormulas.ContainsKey(key)) continue;
 
-                                        string converted =
-                                            Master.ReplaceAmountPlaceholders(
-                                                formula,
-                                                emp
-                                            );
-
-                                        Expression ex = new Expression(converted);
-
-                                        ex.Parameters["value"] =
-                                            variableData[emp][element];
-                                        ex.Parameters["units"] =
-                                            variableData[emp][element];
-                                        ex.Parameters["unit"] =
-                                            variableData[emp][element];
-                                        ex.Parameters["previousmonthtotaldays"] =
-                                            Program.previousmonthdays;
-                                        ex.Parameters["currentmonthtotaldays"] =
-                                           Program.currentmonthdays;
-
-                                        double calculated =
-                                            Convert.ToDouble(ex.Evaluate());
-
-                                        variableData[emp][element] = calculated;
-                                    }
-                                    catch
-                                    {
-                                        Program.Log(
-                                            $"Units calculation failed : {emp} {element}"
-                                        );
+                                        string formula = unitFormulas[key]
+                                            .Replace("+", " +  ").Replace("-", " - ")
+                                            .Replace("*", " * ").Replace("/", " / ")
+                                            .Replace("amt(", "amount(");
+                                        try
+                                        {
+                                            string converted = Master.ReplaceAmountPlaceholders(formula, emp);
+                                            Expression ex = new Expression(converted);
+                                            ex.Parameters["value"] = variableData[emp][element];
+                                            ex.Parameters["units"] = variableData[emp][element];
+                                            ex.Parameters["unit"] = variableData[emp][element];
+                                            ex.Parameters["previousmonthtotaldays"] = Program.previousmonthdays;
+                                            ex.Parameters["currentmonthtotaldays"] = Program.currentmonthdays;
+                                            variableData[emp][element] = Convert.ToDouble(ex.Evaluate());
+                                        }
+                                        catch
+                                        {
+                                            Program.Log($"Units calculation failed : {emp} {element}");
+                                        }
                                     }
                                 }
                             }
                         }
+                    }
+                    else
+                    {
+                        Program.Log("Variable unit calculation skipped: no client config workbook was found. Continuing with input amounts.");
                     }
                     #region column conversion
                     //---------------------------------------
@@ -144,13 +131,6 @@ namespace QC_Automation
                     //---------------------------------------
 
                     Dictionary<string, string> columnMapping = new Dictionary<string, string>();
-
-                    string configFile =
-                        Directory.GetFiles(
-                            Path.Combine(Master.OutputClientFolder),
-                            "*config*",
-                            SearchOption.TopDirectoryOnly
-                        ).FirstOrDefault();
 
                     if (configFile != null)
                     {
@@ -176,6 +156,8 @@ namespace QC_Automation
                             }
                         }
                     }
+                    else
+                        Program.Log("Column conversion skipped: no client config workbook was found. Comparing using input element names.");
 
                     //---------------------------------------
                     // APPLY RENAMING
@@ -350,7 +332,7 @@ namespace QC_Automation
             }
             catch (Exception ex)
             {
-                Program.Log("Variable Error : " + ex.Message);
+                Program.Log("Variable Error : " + ex);
             }
         }
     }
