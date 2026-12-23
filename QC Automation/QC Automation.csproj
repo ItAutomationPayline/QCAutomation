@@ -87,6 +87,7 @@
     <Compile Include="NewCTC.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QaReportGenerator.cs" />
     <Compile Include="Variable.cs" />
   </ItemGroup>
   <ItemGroup>

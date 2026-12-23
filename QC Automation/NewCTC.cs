@@ -25,6 +25,23 @@ namespace QC_Automation
         // <param name="formula">The formula string from the config sheet</param>
         // <param name="paymentData">Payment data dictionary for this employee set</param>
         // <param name="locations">Location lookup dictionary</param>
+        private static void RecordCtcMismatch(string empId, string masterColumn, double masterValue, double calculatedValue)
+        {
+            string legacy = $"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}";
+            double delta = calculatedValue - masterValue;
+            Master.AddDifference(
+                legacy,
+                "High",
+                "CTC / Salary Check",
+                empId,
+                masterColumn,
+                "Payments and Deductions vs Master",
+                masterValue.ToString("N2"),
+                calculatedValue.ToString("N2"),
+                delta.ToString("+0.##;-0.##;0"),
+                $"Calculated '{masterColumn}' from 'Payments and Deductions' ({calculatedValue:N2}) differs from Current Master ({masterValue:N2}) by {delta:+0.##;-0.##;0}. Verify salary structure, effective date, or CTC formula in Config.");
+        }
+
         private static void ValidateCTCRow(
             string empId,
             string masterColumn,
@@ -77,12 +94,23 @@ namespace QC_Automation
                     double masterValue = Convert.ToDouble(Program.CurrentEmployeeMaster[empId][masterColumn]);
                     if (Math.Abs(Math.Abs(masterValue) - Math.Abs(calculatedValue)) > 1)
                     {
-                        Master.Differences.Add($"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}");
+                        RecordCtcMismatch(empId, masterColumn, masterValue, calculatedValue);
                     }
                 }
                 catch
                 {
-                    Master.Differences.Add($"{empId}|{masterColumn}|amt() evaluation failed");
+                    string legacy = $"{empId}|{masterColumn}|amt() evaluation failed";
+                    Master.AddDifference(
+                        legacy,
+                        "High",
+                        "Formula / Config / Lookup Error",
+                        empId,
+                        masterColumn,
+                        "Config CTC Formula",
+                        "(Formula Evaluation Failed)",
+                        "(Check Config / Master Keys)",
+                        "Evaluation Error",
+                        $"Could not evaluate CTC formula for '{masterColumn}'. Verify formula syntax in Config ('CTC New' / 'CTC From 1st') and ensure referenced Master columns exist.");
                 }
             }
 
@@ -99,7 +127,7 @@ namespace QC_Automation
 
                 if (Math.Abs(Math.Abs(masterValue) - Math.Abs(calculatedValue)) > threshold)
                 {
-                    Master.Differences.Add($"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}");
+                    RecordCtcMismatch(empId, masterColumn, masterValue, calculatedValue);
                 }
             }
 
@@ -116,7 +144,7 @@ namespace QC_Automation
 
                 if (Math.Abs(Math.Abs(masterValue) - Math.Abs(calculatedValue)) > threshold)
                 {
-                    Master.Differences.Add($"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}");
+                    RecordCtcMismatch(empId, masterColumn, masterValue, calculatedValue);
                 }
             }
 
@@ -127,7 +155,18 @@ namespace QC_Automation
             {
                 if (!paymentData.ContainsKey(empId))
                 {
-                    Master.Differences.Add($"{empId}|Input:Employee Missing in Payments");
+                    string legacy = $"{empId}|Input:Employee Missing in Payments";
+                    Master.AddDifference(
+                        legacy,
+                        "High",
+                        "CTC / Salary Check",
+                        empId,
+                        masterColumn,
+                        "Payments and Deductions",
+                        "(Check Master)",
+                        "(Employee Missing in Payments)",
+                        "Missing in Payments",
+                        $"Employee is a new joiner / revision case for '{masterColumn}' but has no rows in 'Payments and Deductions'. Confirm salary setup in Payroll Input.");
                     return;
                 }
 
@@ -136,7 +175,7 @@ namespace QC_Automation
 
                 if (Math.Abs(Math.Abs(masterValue) - Math.Abs(calculatedValue)) > 1)
                 {
-                    Master.Differences.Add($"{empId} | {masterColumn} | Master:{masterValue} | Input:{calculatedValue}");
+                    RecordCtcMismatch(empId, masterColumn, masterValue, calculatedValue);
                 }
             }
         }
@@ -153,7 +192,18 @@ namespace QC_Automation
         {
             if (!paymentData.ContainsKey(empId))
             {
-                Master.Differences.Add($"{empId}|{code}|Input:Employee Missing in Payments (treated as 0)");
+                string legacy = $"{empId}|{code}|Input:Employee Missing in Payments (treated as 0)";
+                Master.AddDifference(
+                    legacy,
+                    "High",
+                    "CTC / Salary Check",
+                    empId,
+                    code,
+                    "Payments and Deductions",
+                    "(Check Master)",
+                    "(Employee Missing in Payments - treated as 0)",
+                    "Missing in Payments",
+                    $"Pay element '{code}' could not be read because Employee {empId} is missing in 'Payments and Deductions' (treated as 0). Check if salary entries were missed.");
                 Program.Log($"{empId}|{code}|Employee Missing in Payments → treated as 0");
                 return 0;
             }
@@ -298,7 +348,17 @@ namespace QC_Automation
                             {
                                 if (!Program.CurrentEmployeeMaster.ContainsKey(empId))
                                 {
-                                    Master.Differences.Add($"{empId}|ALL|Master:Employee Not Found");
+                                    Master.AddDifference(
+                                        $"{empId}|ALL|Master:Employee Not Found",
+                                        "High",
+                                        "Formula / Config / Lookup Error",
+                                        empId,
+                                        "ALL (CTC New)",
+                                        "Current Master vs CTC New",
+                                        "(Employee Not Found in Master Lookup)",
+                                        "(New Joiner)",
+                                        "Missing in Master",
+                                        $"New joiner {empId} could not be matched in Current Master lookup during CTC validation. Verify HR ID formatting in Current Master.");
                                     continue;
                                 }
 
@@ -373,7 +433,17 @@ namespace QC_Automation
                             {
                                 if (!Program.CurrentEmployeeMaster.ContainsKey(empId))
                                 {
-                                    Master.Differences.Add($"{empId}|ALL|Master:Employee Not Found");
+                                    Master.AddDifference(
+                                        $"{empId}|ALL|Master:Employee Not Found",
+                                        "High",
+                                        "Formula / Config / Lookup Error",
+                                        empId,
+                                        "ALL (CTC From 1st)",
+                                        "Current Master vs Payments and Deductions",
+                                        "(Employee Not Found in Master)",
+                                        "(Revision on 1st of Month)",
+                                        "Missing in Master",
+                                        $"Employee {empId} has a salary entry effective on the 1st of the month in 'Payments and Deductions' but was not found in Current Master. Confirm if employee is active in Master.");
                                     continue;
                                 }
 

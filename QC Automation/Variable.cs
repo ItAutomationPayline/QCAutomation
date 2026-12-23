@@ -204,9 +204,18 @@ namespace QC_Automation
                         {
                             foreach (var element in emp.Value)
                             {
-                                Master.Differences.Add(
-                                    $"{empId}|{element.Key}|GTN:Employee Not Found|Input:{element.Value}"
-                                );
+                                string legacy = $"{empId}|{element.Key}|GTN:Employee Not Found|Input:{element.Value}";
+                                Master.AddDifference(
+                                    legacy,
+                                    "High",
+                                    "Variable Pay vs GTN",
+                                    empId,
+                                    element.Key,
+                                    "Variable Pay Inputs Data -> GTN",
+                                    "(Employee Not in GTN)",
+                                    element.Value.ToString("N2"),
+                                    "Missing in GTN",
+                                    $"Employee has Variable Pay input ({element.Value:N2}) for '{element.Key}' in 'Variable Pay Inputs Data', but was not found in GTN. Check if employee was excluded, separated, or missed in the payroll run.");
                             }
 
                             continue;
@@ -240,9 +249,18 @@ namespace QC_Automation
 
                             if (matchedColumn == null)
                             {
-                                Master.Differences.Add(
-                                    $"{empId}|{payElement}|Master:Column Not Found|Input:{inputValue}"
-                                );
+                                string legacy = $"{empId}|{payElement}|Master:Column Not Found|Input:{inputValue}";
+                                Master.AddDifference(
+                                    legacy,
+                                    "High",
+                                    "Variable Pay vs GTN",
+                                    empId,
+                                    payElement,
+                                    "Variable Pay Inputs Data -> GTN",
+                                    "(Column Not Found in GTN)",
+                                    inputValue.ToString("N2"),
+                                    "Column Not Mapped",
+                                    $"Pay element '{payElement}' has Variable Pay input ({inputValue:N2}) but no matching column in GTN. Verify pay element mapping in Config ('Column Conversion') or check GTN register.");
 
                                 continue;
                             }
@@ -262,8 +280,18 @@ namespace QC_Automation
                             {
                                 string diff =
                                     $"{empId}|{payElement}|Master:{gtnValue}|Input:{inputValue}";
-
-                                Master.Differences.Add(diff);
+                                double delta = inputValue - gtnValue;
+                                Master.AddDifference(
+                                    diff,
+                                    "High",
+                                    "Variable Pay vs GTN",
+                                    empId,
+                                    payElement,
+                                    "Variable Pay Inputs Data vs GTN",
+                                    gtnValue.ToString("N2"),
+                                    inputValue.ToString("N2"),
+                                    delta.ToString("+0.##;-0.##;0"),
+                                    $"Variable Pay input ({inputValue:N2}) differs from GTN ({gtnValue:N2}) by {delta:+0.##;-0.##;0}. Check unit calculation formula in Config, proration, or manual GTN override.");
                             }
                         }
                         
@@ -303,9 +331,18 @@ namespace QC_Automation
 
                             if (!empExistsInInput)
                             {
-                                Master.Differences.Add(
-                                    $"{empId}|{gtnColumn}|{gtnValue}|Input:Employee Missing in variable"
-                                );
+                                string legacy = $"{empId}|{gtnColumn}|{gtnValue}|Input:Employee Missing in variable";
+                                Master.AddDifference(
+                                    legacy,
+                                    "High",
+                                    "Variable Pay vs GTN",
+                                    empId,
+                                    gtnColumn,
+                                    "GTN -> Variable Pay Inputs Data",
+                                    gtnValue.ToString("N2"),
+                                    "(Employee Missing in Variable Input)",
+                                    "Missing in Input",
+                                    $"GTN shows {gtnValue:N2} for '{gtnColumn}', but Employee {empId} has no entry in 'Variable Pay Inputs Data'. Confirm if this is a recurring/manual payout or an unintended GTN payment.");
                                 continue;
                             }
 
@@ -321,9 +358,18 @@ namespace QC_Automation
 
                             if (!elementExists)
                             {
-                                Master.Differences.Add(
-                                    $"{empId}|{gtnColumn}|{gtnValue}|Input:Value missing in variable"
-                                );
+                                string legacy = $"{empId}|{gtnColumn}|{gtnValue}|Input:Value missing in variable";
+                                Master.AddDifference(
+                                    legacy,
+                                    "High",
+                                    "Variable Pay vs GTN",
+                                    empId,
+                                    gtnColumn,
+                                    "GTN -> Variable Pay Inputs Data",
+                                    gtnValue.ToString("N2"),
+                                    "(Element Missing in Variable Input)",
+                                    "Missing in Input",
+                                    $"GTN shows {gtnValue:N2} for '{gtnColumn}', but this pay element is missing for Employee {empId} in 'Variable Pay Inputs Data'. Confirm source/authorization of the GTN payout.");
                             }
                         }
                     }

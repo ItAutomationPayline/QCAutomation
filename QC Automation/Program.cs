@@ -219,13 +219,11 @@ namespace QC_Automation
                             problems.Add("Row " + row + ": input sheet '" + sheetName + "' was not found (or is empty) in " + Path.GetFileName(payrollInputFile) + ".");
                         else
                         {
-                            string wantedHeader = ShrinkString(inputName);
-                            int headerMatches = Enumerable.Range(1, inputWorksheet.Dimension.End.Column)
-                                .Count(column => ShrinkString(inputWorksheet.Cells[1, column].Text) == wantedHeader);
+                            var (inputHeaderRow, _, headerMatches) = Master.FindInputColumnHeader(inputWorksheet, inputName);
                             if (headerMatches == 0)
-                                problems.Add("Row " + row + ": input column '" + inputName + "' is not a header in row 1 of sheet '" + sheetName + "'.");
+                                problems.Add("Row " + row + ": input column '" + inputName + "' was not found in row 1 or below on sheet '" + sheetName + "'.");
                             else if (headerMatches > 1)
-                                problems.Add("Row " + row + ": input column '" + inputName + "' appears more than once in row 1 of sheet '" + sheetName + "'.");
+                                problems.Add("Row " + row + ": input column '" + inputName + "' appears more than once in row " + inputHeaderRow + " of sheet '" + sheetName + "'.");
                         }
 
                         if (problems.Count == problemsBefore)
@@ -249,14 +247,14 @@ namespace QC_Automation
                     Master.CompareInputWithMasterColumns(mapping.MasterName, mapping.SheetName, mapping.InputName, mapping.IsMandatory);
                     int addedAnnotations = Master.ComparisonAnnotations.Count - annotationCountBefore;
                     if (addedAnnotations == 0)
-                        Log("WARNING - column comparison produced no rows (config row " + mapping.ConfigRow + "): Master='" + mapping.MasterName + "', Sheet='" + mapping.SheetName + "', Input='" + mapping.InputName + "'. Check that the sheet has employee ids and data below row 1.");
+                        Log("WARNING - column comparison produced no rows (config row " + mapping.ConfigRow + "): Master='" + mapping.MasterName + "', Sheet='" + mapping.SheetName + "', Input='" + mapping.InputName + "'. Check that the sheet has employee ids and data below the header row.");
                     else
                         Log("Column comparison loaded " + addedAnnotations + " rows (config row " + mapping.ConfigRow + "): Master='" + mapping.MasterName + "', Sheet='" + mapping.SheetName + "', Input='" + mapping.InputName + "'.");
                 }
 
                 Log("Column comparison finished: " + mappings.Count + " mapping(s) processed from " + Path.GetFileName(columnComparisonConfigFile) + ".");
                 if (Master.ComparisonAnnotations.Count == 0)
-                    throw new InvalidDataException("No employee rows were compared. Check that the configured input sheets contain employee ids and data beneath the row 1 headers.");
+                    throw new InvalidDataException("No employee rows were compared. Check that the configured input sheets contain employee ids and data beneath their header rows.");
             }
         }
 
@@ -467,51 +465,8 @@ namespace QC_Automation
 
         public static void SaveOutput()
         {
-            string outputFile = Path.Combine(runFolder, clientName+" QA_Output.xlsx");
-
-            using (var package = new OfficeOpenXml.ExcelPackage())
-            {
-                var ws = package.Workbook.Worksheets.Add("QA Differences");
-
-                ws.Cells[1, 1].Value = "Employee Number";
-                ws.Cells[1, 2].Value = "Element";
-                ws.Cells[1, 3].Value = "Master/GTN Value";
-                ws.Cells[1, 4].Value = "Input Value";
-                ws.Cells[1, 5].Value = "Difference";
-                ws.Cells[1, 6].Value = "Comment";
-
-                int row = 2;
-
-                foreach (var item in Master.Differences)
-                {
-                    var parts = item.Split('|');
-
-                    if (parts.Length < 4)
-                    {
-                        ws.Cells[row, 1].Value = item;
-                        ws.Cells[row, 6].Value = "Unparsed difference";
-                        row++;
-                        continue;
-                    }
-
-                    ws.Cells[row, 1].Value = parts[0].Trim();
-                    ws.Cells[row, 2].Value = parts[1].Trim();
-                    ws.Cells[row, 3].Value = parts[2].Replace("Master:", "").Trim();
-                    ws.Cells[row, 4].Value = parts[3].Replace("Input:", "").Trim();
-                    ws.Cells[row, 5].Value = "False";
-                    bool mandatoryMissing = parts.Any(part => ShrinkString(part).Contains("mandatoryvaluemissing"));
-                    ws.Cells[row, 6].Value = mandatoryMissing
-                        ? "Kindly check the querysheet as it is mandatory value which is not present in input/master."
-                        : (parts.Length > 4 ? "Value mismatch - " + parts[4].Trim() : "Value mismatch");
-
-                    row++;
-                }
-
-                ws.Cells.AutoFitColumns();
-
-                package.SaveAs(new FileInfo(outputFile));
-            }
-
+            string outputFile = Path.Combine(runFolder, clientName + " QA_Output.xlsx");
+            QaReportGenerator.GenerateQaReport(outputFile);
             Master.SavePayrollInputWithComparisons();
         }
         public static (int year, int month) ExtractYearMonthFromFileName(string fileName)
